@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clock Shop — коллекция премиальных механических часов.">
+  <title>Clock Shop — механические часы</title>
+  <link rel="stylesheet" href="styles/site.css">
+  <script src="scripts/catalog.js" defer></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="#top">CLOCK SHOP</a>
+    <nav aria-label="Основная навигация">
+      <a href="#collection">Коллекция</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner frame">
+        <div class="hero-copy">
+          <h1 id="hero-title">Механика<br>времени</h1>
+          <p>Премиальные механические часы. Рассмотрите детали и найдите свою модель.</p>
+          <a class="button button-light" href="#collection">Смотреть коллекцию <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-visual">
+          <div class="mechanism" id="mechanism" aria-hidden="true">
+            <div class="mechanism-strap"></div>
+            <div class="mechanism-case"></div>
+            <div class="mechanism-movement"></div>
+            <div class="mechanism-dial"><i></i><b></b></div>
+          </div>
+          <button class="mechanism-toggle" id="mechanism-toggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">⊕</span> Вид в разборе
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection frame" id="collection" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <h2 id="collection-title">Коллекция</h2>
+        <p>Цены указаны для учебной демонстрации.</p>
+      </div>
+      <form class="filters" id="catalog-filters" role="search" aria-label="Фильтры каталога" hidden>
+        <label for="brand">Бренд
+          <select id="brand" name="brand">
+            <option value="">Все бренды</option>
+          </select>
+        </label>
+        <label for="query">Поиск по модели
+          <input id="query" name="query" type="search" placeholder="Например, Datejust">
+        </label>
+        <button class="text-button" type="reset">Сбросить</button>
+      </form>
+      <p class="catalog-status" id="catalog-status" role="status">Загружаем коллекцию…</p>
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <noscript>Включите JavaScript, чтобы открыть каталог.</noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">
+    <a class="wordmark" href="#top">CLOCK SHOP</a>
+    <p>Учебный проект по ТРПО</p>
+  </footer>
+
+  <template id="watch-template">
+    <article class="watch-card">
+      <div class="watch-illustration" aria-hidden="true">
+        <div class="mini-watch"><span></span></div>
+      </div>
+      <div class="watch-content">
+        <p class="watch-brand"></p>
+        <h3 class="watch-name"></h3>
+        <p class="watch-summary"></p>
+        <div class="watch-actions">
+          <p class="watch-price"></p>
+          <button class="text-button watch-open" type="button">Подробнее <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="watch-dialog" aria-labelledby="watch-title">
+    <div class="dialog-top">
+      <p class="watch-brand" id="watch-brand"></p>
+      <form method="dialog">
+        <button class="text-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </div>
+    <h2 id="watch-title"></h2>
+    <p class="watch-price" id="watch-price"></p>
+    <dl id="watch-specs"></dl>
+    <a class="source-link" id="watch-source" target="_blank" rel="noopener noreferrer">Источник характеристик ↗</a>
+  </dialog>
+</body>
+</html>
