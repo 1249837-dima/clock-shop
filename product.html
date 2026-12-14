@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Модель часов — Clock Shop</title>
+  <link rel="stylesheet" href="styles/site.css">
+  <script type="module" src="scripts/catalog.js"></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="index.html">CLOCK SHOP</a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="index.html#collection">Коллекция</a>
+    </nav>
+  </header>
+
+  <main class="product-page frame">
+    <a class="product-back" href="index.html#collection">← К коллекции</a>
+    <p class="product-status" id="product-status" role="status">Загружаем модель…</p>
+    <article class="product-details" id="product-details" aria-labelledby="watch-title" hidden>
+      <div class="watch-illustration" aria-hidden="true">
+        <div class="mini-watch"><span></span></div>
+      </div>
+      <div class="product-info">
+        <p class="watch-brand" id="watch-brand"></p>
+        <h1 id="watch-title"></h1>
+        <p class="watch-price" id="watch-price"></p>
+        <p class="product-price-note">Цена указана для учебной демонстрации.</p>
+        <dl class="product-specs" id="watch-specs"></dl>
+        <a class="source-link" id="watch-source">Источник характеристик ↗</a>
+      </div>
+    </article>
+    <noscript>Включите JavaScript, чтобы открыть характеристики модели.</noscript>
+  </main>
+
+  <footer class="site-footer frame">
+    <a class="wordmark" href="index.html">CLOCK SHOP</a>
+    <p>Учебный проект по ТРПО</p>
+  </footer>
+</body>
+</html>
