@@ -6,12 +6,13 @@
   <meta name="description" content="Clock Shop — коллекция премиальных механических часов.">
   <title>Clock Shop — механические часы</title>
   <link rel="stylesheet" href="styles/site.css">
-  <script src="scripts/catalog.js" defer></script>
+  <script type="module" src="scripts/catalog.js"></script>
 </head>
 <body>
   <header class="site-header frame">
     <a class="wordmark" href="#top">CLOCK SHOP</a>
-    <nav aria-label="Основная навигация">
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="index.html" aria-current="page">Главная</a>
       <a href="#collection">Коллекция</a>
     </nav>
   </header>
@@ -76,23 +77,10 @@
         <p class="watch-summary"></p>
         <div class="watch-actions">
           <p class="watch-price"></p>
-          <button class="text-button watch-open" type="button">Подробнее <span aria-hidden="true">↗</span></button>
+          <a class="text-button watch-open">Подробнее <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
   </template>
-
-  <dialog id="watch-dialog" aria-labelledby="watch-title">
-    <div class="dialog-top">
-      <p class="watch-brand" id="watch-brand"></p>
-      <form method="dialog">
-        <button class="text-button" type="submit" autofocus>Закрыть</button>
-      </form>
-    </div>
-    <h2 id="watch-title"></h2>
-    <p class="watch-price" id="watch-price"></p>
-    <dl id="watch-specs"></dl>
-    <a class="source-link" id="watch-source" target="_blank" rel="noopener noreferrer">Источник характеристик ↗</a>
-  </dialog>
 </body>
 </html>
