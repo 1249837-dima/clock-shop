@@ -98,7 +98,14 @@ function showProduct(watches, status) {
   product.querySelector("#watch-brand").textContent = watch.brand;
   product.querySelector("#watch-title").textContent = watch.name;
   product.querySelector("#watch-price").textContent = formatPrice(watch);
-  product.querySelector("#watch-source").href = watch.source;
+  const source = product.querySelector("#watch-source");
+  if (source && URL.canParse(watch.source)) {
+    const address = new URL(watch.source);
+    if (address.protocol === "https:") {
+      source.href = address.href;
+      source.hidden = false;
+    }
+  }
 
   const specs = product.querySelector("#watch-specs");
   for (const [label, value] of [
