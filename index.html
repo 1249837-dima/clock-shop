@@ -53,8 +53,25 @@
         <label for="query">Поиск по модели
           <input id="query" name="query" type="search" placeholder="Например, Datejust">
         </label>
+        <fieldset class="price-filter">
+          <legend>Цена, BYN</legend>
+          <label for="price-min">От
+            <input id="price-min" name="min" type="number" min="0" step="1" inputmode="numeric" aria-describedby="price-error">
+          </label>
+          <label for="price-max">До
+            <input id="price-max" name="max" type="number" min="0" step="1" inputmode="numeric" aria-describedby="price-error">
+          </label>
+        </fieldset>
+        <label for="catalog-sort">Сортировка
+          <select id="catalog-sort" name="sort">
+            <option value="">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+          </select>
+        </label>
         <button class="text-button" type="reset">Сбросить</button>
       </form>
+      <p class="filter-error" id="price-error" hidden></p>
       <p class="catalog-status" id="catalog-status" role="status">Загружаем коллекцию…</p>
       <div class="catalog-grid" id="catalog-grid"></div>
       <noscript>Включите JavaScript, чтобы открыть каталог.</noscript>
