@@ -206,6 +206,19 @@ h1, h2, h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-wei
 }
 
 .filters .text-button { padding-inline: 8px; }
+
+.price-filter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 110px));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.price-filter legend { margin-bottom: 6px; padding: 0; color: var(--muted); font-size: 13px; }
+.filters [aria-invalid="true"] { border-color: #8b251c; }
+.filter-error { margin: 14px 0; color: #8b251c; font-size: 14px; }
 .catalog-status { min-height: 1.3em; margin: 17px 0; }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .watch-card { display: flex; flex-direction: column; border: 1px solid var(--line); }
@@ -324,6 +337,7 @@ h1, h2, h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-wei
   .collection { padding-block: 40px; }
   .collection-heading { display: block; }
   .filters label { width: 100%; }
+  .price-filter { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog-grid { grid-template-columns: 1fr; }
 }
 
