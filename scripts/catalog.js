@@ -1,5 +1,7 @@
 import { filterWatches, readPriceRange } from "./catalog-filters.mjs";
+import { MAX_QUANTITY, readCart, saveCart, setQuantity } from "./cart-state.mjs";
 import { findWatch, productUrl } from "./product-route.mjs";
+import { fetchWatches, formatByn } from "./shop-data.mjs";
 
 const grid = document.querySelector("#catalog-grid");
 const mechanism = document.querySelector("#mechanism");
@@ -10,22 +12,13 @@ mechanismToggle?.addEventListener("click", () => {
   mechanismToggle.setAttribute("aria-pressed", String(exploded));
 });
 
-function formatPrice(watch) {
-  return new Intl.NumberFormat("ru-BY", {
-    style: "currency",
-    currency: watch.currency,
-    currencyDisplay: "code",
-    maximumFractionDigits: 0,
-  }).format(watch.price);
-}
-
 function createCard(watch, template) {
   const card = template.content.cloneNode(true);
   card.querySelector(".watch-illustration").dataset.style = watch.illustration;
   card.querySelector(".watch-brand").textContent = watch.brand;
   card.querySelector(".watch-name").textContent = watch.name;
   card.querySelector(".watch-summary").textContent = `${watch.size} · ${watch.winding}`;
-  card.querySelector(".watch-price").textContent = formatPrice(watch);
+  card.querySelector(".watch-price").textContent = formatByn(watch.price);
   const link = card.querySelector(".watch-open");
   link.href = productUrl(watch.id);
   link.setAttribute("aria-label", `Подробнее о ${watch.brand} ${watch.name}`);
@@ -97,7 +90,7 @@ function showProduct(watches, status) {
   product.querySelector(".watch-illustration").dataset.style = watch.illustration;
   product.querySelector("#watch-brand").textContent = watch.brand;
   product.querySelector("#watch-title").textContent = watch.name;
-  product.querySelector("#watch-price").textContent = formatPrice(watch);
+  product.querySelector("#watch-price").textContent = formatByn(watch.price);
   const source = product.querySelector("#watch-source");
   if (source && URL.canParse(watch.source)) {
     const address = new URL(watch.source);
@@ -122,19 +115,41 @@ function showProduct(watches, status) {
     specs.append(term, description);
   }
 
+  connectPurchase(watch);
   product.hidden = false;
   status.hidden = true;
+}
+
+function connectPurchase(watch) {
+  const purchase = document.querySelector("#product-purchase");
+  if (!purchase) return;
+
+  const button = purchase.querySelector("#add-to-cart");
+  const status = purchase.querySelector("#product-cart-status");
+  button.addEventListener("click", () => {
+    try {
+      const storage = window.localStorage;
+      const entries = readCart(storage);
+      const quantity = entries.find((entry) => entry.id === watch.id)?.quantity ?? 0;
+      if (quantity === MAX_QUANTITY) {
+        status.textContent = `В корзине уже ${MAX_QUANTITY} шт. этой модели.`;
+        return;
+      }
+
+      saveCart(storage, setQuantity(entries, watch.id, quantity + 1));
+      status.textContent = `Добавлено в корзину. Этой модели: ${quantity + 1} шт.`;
+    } catch (error) {
+      status.textContent = "Не удалось сохранить корзину в этом браузере.";
+      console.error(error);
+    }
+  });
+  purchase.hidden = false;
 }
 
 async function loadWatches() {
   const status = document.querySelector(grid ? "#catalog-status" : "#product-status");
   try {
-    const response = await fetch("data/watches.json");
-    if (!response.ok) {
-      throw new Error(`Ошибка загрузки каталога: ${response.status}`);
-    }
-
-    const watches = await response.json();
+    const watches = await fetchWatches();
     if (grid) {
       showCatalog(watches, status);
     } else {
