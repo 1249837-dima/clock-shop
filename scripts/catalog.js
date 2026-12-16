@@ -1,3 +1,4 @@
+import { filterWatches, readPriceRange } from "./catalog-filters.mjs";
 import { findWatch, productUrl } from "./product-route.mjs";
 
 const grid = document.querySelector("#catalog-grid");
@@ -35,6 +36,10 @@ function showCatalog(watches, status) {
   const filters = document.querySelector("#catalog-filters");
   const brandFilter = document.querySelector("#brand");
   const search = document.querySelector("#query");
+  const minPrice = document.querySelector("#price-min");
+  const maxPrice = document.querySelector("#price-max");
+  const sort = document.querySelector("#catalog-sort");
+  const priceError = document.querySelector("#price-error");
   const template = document.querySelector("#watch-template");
 
   const brands = [...new Set(watches.map((watch) => watch.brand))].sort();
@@ -43,10 +48,28 @@ function showCatalog(watches, status) {
   }
 
   function renderCatalog() {
-    const query = search.value.trim().toLocaleLowerCase("ru");
-    const matchingWatches = watches.filter((watch) => {
-      const searchableText = `${watch.brand} ${watch.name} ${watch.reference}`.toLocaleLowerCase("ru");
-      return (!brandFilter.value || watch.brand === brandFilter.value) && searchableText.includes(query);
+    const range = readPriceRange(minPrice.value, maxPrice.value);
+    let error = range.error;
+    if (minPrice.validity.badInput || maxPrice.validity.badInput) {
+      error = "Укажите цену целым числом в BYN.";
+    }
+    priceError.hidden = !error;
+    priceError.textContent = error;
+    minPrice.setAttribute("aria-invalid", String(Boolean(error)));
+    maxPrice.setAttribute("aria-invalid", String(Boolean(error)));
+
+    if (error) {
+      grid.replaceChildren();
+      status.textContent = "";
+      return;
+    }
+
+    const matchingWatches = filterWatches(watches, {
+      brand: brandFilter.value,
+      query: search.value,
+      min: range.min,
+      max: range.max,
+      sort: sort.value,
     });
 
     grid.replaceChildren(...matchingWatches.map((watch) => createCard(watch, template)));
