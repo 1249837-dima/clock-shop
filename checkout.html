@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оформление заказа — Clock Shop</title>
+  <link rel="stylesheet" href="styles/site.css">
+  <script type="module" src="scripts/checkout.js"></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="index.html">CLOCK SHOP</a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="index.html#collection">Коллекция</a>
+      <a href="cart.html">Корзина</a>
+    </nav>
+  </header>
+
+  <main class="shop-page frame">
+    <a class="product-back" href="cart.html">← В корзину</a>
+    <h1>Оформление заказа</h1>
+    <p class="shop-status" id="checkout-status" role="status">Загружаем состав заказа…</p>
+    <div class="shop-panel" id="checkout-empty" hidden>
+      <p>Добавьте часы в корзину, чтобы оформить заказ.</p>
+      <a class="text-button" href="index.html#collection">К коллекции →</a>
+    </div>
+    <div class="shop-layout" id="checkout-layout" hidden>
+      <form class="shop-panel" id="checkout-form" aria-labelledby="checkout-form-title" novalidate>
+        <h2 id="checkout-form-title">Данные для заказа</h2>
+        <p class="shop-note">Используйте тестовые данные. Все поля обязательны.</p>
+        <div class="shop-field">
+          <label for="checkout-name">Имя</label>
+          <input id="checkout-name" name="name" type="text" autocomplete="off" maxlength="100" aria-describedby="checkout-name-error" required>
+          <span class="shop-error" id="checkout-name-error" hidden></span>
+        </div>
+        <div class="shop-field">
+          <label for="checkout-email">Электронная почта</label>
+          <input id="checkout-email" name="email" type="email" autocomplete="off" maxlength="254" aria-describedby="checkout-email-error" required>
+          <span class="shop-error" id="checkout-email-error" hidden></span>
+        </div>
+        <div class="shop-field">
+          <label for="checkout-address">Адрес доставки</label>
+          <input id="checkout-address" name="address" type="text" autocomplete="off" maxlength="200" aria-describedby="checkout-address-error" required>
+          <span class="shop-error" id="checkout-address-error" hidden></span>
+        </div>
+        <button class="button button-dark" type="submit">Подтвердить учебный заказ</button>
+      </form>
+
+      <section class="shop-panel" id="order-confirmation" aria-labelledby="order-confirmation-title" hidden>
+        <h2 id="order-confirmation-title" tabindex="-1">Учебный заказ оформлен</h2>
+        <p>Номер заказа <strong id="order-number"></strong></p>
+        <p class="shop-note">Корзина очищена. Платёж не выполнялся.</p>
+        <a class="text-button" href="index.html#collection">Вернуться к коллекции →</a>
+      </section>
+
+      <aside class="shop-panel shop-summary" aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">Состав заказа</h2>
+        <ul class="shop-list" id="checkout-items"></ul>
+        <p class="shop-total" id="checkout-total"></p>
+        <p class="shop-note">Оплата учебная. Деньги не списываются.</p>
+      </aside>
+    </div>
+    <noscript>Включите JavaScript, чтобы оформить учебный заказ.</noscript>
+  </main>
+
+  <footer class="site-footer frame">
+    <a class="wordmark" href="index.html">CLOCK SHOP</a>
+    <p>Учебный проект по ТРПО</p>
+  </footer>
+</body>
+</html>
