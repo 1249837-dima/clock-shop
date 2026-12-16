@@ -8,6 +8,14 @@ const requiredTextFields = [
 const file = new URL("../data/watches.json", import.meta.url);
 const errors = [];
 
+function isHttpsAddress(value) {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 try {
   const watches = JSON.parse(await readFile(file, "utf8"));
   if (!Array.isArray(watches) || watches.length === 0) {
@@ -29,6 +37,9 @@ try {
     }
 
     if (typeof watch.id === "string") {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(watch.id)) {
+        errors.push(`${item}: ID должен состоять из строчных латинских букв, цифр и дефисов.`);
+      }
       if (seenIds.has(watch.id)) {
         errors.push(`${item}: повторяющийся ID ${watch.id}.`);
       }
@@ -37,6 +48,9 @@ try {
 
     if (!Number.isSafeInteger(watch.price) || watch.price <= 0) {
       errors.push(`${item}: цена должна быть положительным целым числом.`);
+    }
+    if (!isHttpsAddress(watch.source)) {
+      errors.push(`${item}: источник характеристик должен быть ссылкой HTTPS.`);
     }
     if (watch.currency !== "BYN") {
       errors.push(`${item}: валюта должна быть BYN.`);
