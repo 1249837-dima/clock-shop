@@ -1,5 +1,6 @@
 export const MAX_QUANTITY = 99;
 export const CART_KEY = "clock-shop-cart";
+export const CART_CHANGE_EVENT = "clockshop:cart-change";
 
 export function readCart(storage) {
   let entries;
@@ -28,6 +29,7 @@ export function saveCart(storage, entries) {
   } else {
     storage.setItem(CART_KEY, JSON.stringify(entries));
   }
+  globalThis.window?.dispatchEvent(new Event(CART_CHANGE_EVENT));
 }
 
 export function setQuantity(entries, id, quantity) {
