@@ -28,8 +28,16 @@
         <h1 id="watch-title"></h1>
         <p class="watch-price" id="watch-price"></p>
         <p class="product-price-note">Цена указана для учебной демонстрации.</p>
-        <dl class="product-specs" id="watch-specs"></dl>
-        <a class="source-link" id="watch-source">Источник характеристик ↗</a>
+        <section aria-labelledby="watch-specs-title">
+          <h2 id="watch-specs-title">Характеристики</h2>
+          <dl class="product-specs" id="watch-specs"></dl>
+          <a class="source-link" id="watch-source" hidden>Источник характеристик ↗</a>
+        </section>
+        <div class="product-purchase" id="product-purchase" hidden>
+          <button class="button button-dark" id="add-to-cart" type="button">Добавить в корзину</button>
+          <a class="text-button" href="cart.html">Перейти в корзину →</a>
+          <p id="product-cart-status" role="status"></p>
+        </div>
       </div>
     </article>
     <noscript>Включите JavaScript, чтобы открыть характеристики модели.</noscript>
