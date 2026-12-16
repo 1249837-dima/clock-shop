@@ -73,5 +73,35 @@
     "strap": "Стальной браслет",
     "illustration": "chronograph",
     "source": "https://www.breitling.com/us-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1A1/"
+  },
+  {
+    "id": "audemars-piguet-royal-oak-41",
+    "brand": "Audemars Piguet",
+    "name": "Royal Oak Selfwinding",
+    "reference": "15510ST.OO.1320ST.06",
+    "price": 129000,
+    "currency": "BYN",
+    "sizeLabel": "Диаметр корпуса",
+    "size": "41 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "classic",
+    "source": "https://www.audemarspiguet.com/jp/ja/watch-collection/royal-oak/15510ST.OO.1320ST.06"
+  },
+  {
+    "id": "patek-philippe-calatrava-6119g",
+    "brand": "Patek Philippe",
+    "name": "Calatrava",
+    "reference": "6119G-001",
+    "price": 145000,
+    "currency": "BYN",
+    "sizeLabel": "Диаметр корпуса",
+    "size": "39 мм",
+    "winding": "Ручной завод",
+    "caseMaterial": "Белое золото",
+    "strap": "Ремешок из кожи аллигатора",
+    "illustration": "classic",
+    "source": "https://www.patek.com/en/collection/calatrava/6119g-001"
   }
 ]
