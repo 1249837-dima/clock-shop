@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import {
   CART_KEY, MAX_QUANTITY, getCartItems, getTotal, readCart, saveCart, setQuantity,
 } from "../scripts/cart-state.mjs";
 import { validateCheckout } from "../scripts/checkout-validation.mjs";
+import { formatByn } from "../scripts/shop-data.mjs";
 
 function createStorage() {
   const data = new Map();
@@ -51,4 +53,16 @@ test("оформление проверяет обязательные поля 
   };
   assert.deepEqual(validateCheckout(testDetails), {});
   assert.deepEqual(Object.keys(validateCheckout({ ...testDetails, email: "test@" })), ["email"]);
+});
+
+test("итог доступен перед формой, а большая сумма сохраняет валюту и все цифры", async () => {
+  const checkout = await readFile(new URL("../checkout.html", import.meta.url), "utf8");
+  const summary = checkout.indexOf('id="checkout-summary-title"');
+  const form = checkout.indexOf('id="checkout-form"');
+  assert.ok(summary !== -1 && form !== -1 && summary < form);
+
+  const watches = [{ id: "breitling-navitimer-b01-43", price: 34900 }];
+  const entries = setQuantity([], watches[0].id, MAX_QUANTITY);
+  const total = getTotal(getCartItems(entries, watches));
+  assert.equal(formatByn(total).replace(/\s/g, ""), "3455100BYN");
 });
