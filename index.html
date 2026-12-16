@@ -6,15 +6,16 @@
   <meta name="description" content="Clock Shop — коллекция премиальных механических часов.">
   <title>Clock Shop — механические часы</title>
   <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/navigation.css">
+  <script type="module" src="scripts/cart-count.mjs"></script>
   <script type="module" src="scripts/catalog.js"></script>
 </head>
 <body>
   <header class="site-header frame">
     <a class="wordmark" href="#top">CLOCK SHOP</a>
     <nav class="site-nav" aria-label="Основная навигация">
-      <a href="index.html" aria-current="page">Главная</a>
       <a href="#collection">Коллекция</a>
-      <a href="cart.html">Корзина</a>
+      <a href="cart.html" data-cart-link>Корзина <span class="cart-count" data-cart-count aria-hidden="true" hidden></span></a>
     </nav>
   </header>
 

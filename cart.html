@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Корзина — Clock Shop</title>
   <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/navigation.css">
+  <script type="module" src="scripts/cart-count.mjs"></script>
   <script type="module" src="scripts/cart.js"></script>
 </head>
 <body>
@@ -12,7 +14,7 @@
     <a class="wordmark" href="index.html">CLOCK SHOP</a>
     <nav class="site-nav" aria-label="Основная навигация">
       <a href="index.html#collection">Коллекция</a>
-      <a href="cart.html" aria-current="page">Корзина</a>
+      <a href="cart.html" data-cart-link aria-current="page">Корзина <span class="cart-count" data-cart-count aria-hidden="true" hidden></span></a>
     </nav>
   </header>
 
