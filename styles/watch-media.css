@@ -1,0 +1,42 @@
+.mechanism-study { margin-block: 18px; }
+.mechanism-study summary { width: fit-content; cursor: pointer; padding-block: 6px; }
+.mechanism-keyframes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.mechanism-keyframes figure, .watch-card-media, .watch-gallery figure { margin: 0; min-width: 0; }
+.mechanism-keyframes figcaption, .watch-photo-credit { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.keyframe { aspect-ratio: 3; overflow: hidden; background: #101010; }
+.keyframe img { display: block; width: 100%; height: 200%; }
+.keyframe-end img { transform: translateY(-50%); }
+
+.watch-card-media {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+  background: #e8e7e2;
+}
+.watch-photo-frame, .watch-photo-placeholder {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e8e7e2;
+}
+.watch-photo-placeholder { padding: 18px; font-size: 14px; text-underline-offset: 4px; }
+.watch-photo-frame { border: 0; padding: 0; }
+.watch-photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.watch-card-media .watch-photo-credit { min-height: 28px; margin: 0; padding: 6px 12px; }
+.watch-card-media:empty { display: none; }
+.watch-card-media:has(.watch-photo-placeholder) { grid-template-rows: 1fr; }
+.product-details:has(.watch-gallery) { grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); align-items: start; }
+.watch-gallery h2 { margin-bottom: 12px; }
+.watch-gallery .watch-photo-frame { cursor: zoom-in; }
+.watch-gallery .watch-photo-frame img { object-fit: contain; }
+.photo-sources { display: grid; gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+.photo-sources a { text-underline-offset: 4px; }
+.watch-photo-dialog { max-width: min(94vw, 720px); max-height: 94vh; padding: 12px; border: 0; background: var(--paper); }
+.watch-photo-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.photo-preview img { display: block; width: 100%; height: auto; max-height: 76vh; object-fit: contain; margin-top: 10px; }
+
+@media (max-width: 700px) {
+  .product-details:has(.watch-gallery) { grid-template-columns: minmax(0, 1fr); }
+}
