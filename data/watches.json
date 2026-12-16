@@ -12,7 +12,25 @@
     "caseMaterial": "Сталь Oystersteel",
     "strap": "Стальной браслет Oyster",
     "illustration": "classic",
-    "source": "https://www.rolex.com/en-us/watches/datejust/m126200-0006"
+    "source": "https://www.rolex.com/en-us/watches/datejust/m126200-0006",
+    "photoSources": [
+      {
+        "label": "Фото референса 126200-0006 на Wikimedia Commons ↗",
+        "url": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_36_126200-0006.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/rolex-datejust-36.jpg",
+        "width": 1588,
+        "height": 1676,
+        "alt": "Rolex Datejust 36 на запястье, стальной браслет и синий циферблат",
+        "author": "Remi Mathis",
+        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_36_126200-0006.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]
   },
   {
     "id": "omega-speedmaster-moonwatch",
@@ -27,7 +45,13 @@
     "caseMaterial": "Нержавеющая сталь",
     "strap": "Стальной браслет",
     "illustration": "chronograph",
-    "source": "https://media.omegawatches.com/documents/manuals/31030425001002_User_Manual_EN.pdf"
+    "source": "https://media.omegawatches.com/documents/manuals/31030425001002_User_Manual_EN.pdf",
+    "photoSources": [
+      {
+        "label": "Галерея модели Omega ↗",
+        "url": "https://www.omegawatches.com.hk/en-hk/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002"
+      }
+    ]
   },
   {
     "id": "cartier-santos-medium",
@@ -42,7 +66,21 @@
     "caseMaterial": "Сталь",
     "strap": "Стальной браслет и сменный кожаный ремешок",
     "illustration": "square",
-    "source": "https://www.cartier.com/en-us/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029.html"
+    "source": "https://www.cartier.com/en-us/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029.html",
+    "photoSources": [
+      {
+        "label": "Общий вид у Cartier ↗",
+        "url": "https://www.cartier.com/en-us/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029.html"
+      },
+      {
+        "label": "Циферблат крупным планом · SwissWatchExpo ↗",
+        "url": "https://www.swisswatchexpo.com/watches/cartier-santos-silver-dial-medium-steel-mens-watch-wssa0029-box-card-62350/"
+      },
+      {
+        "label": "На запястье · National Jewellers ↗",
+        "url": "https://nationaljewellers.ca/products/santos-de-cartier-medium-model-steel"
+      }
+    ]
   },
   {
     "id": "longines-spirit-zulu-time-39",
@@ -57,7 +95,13 @@
     "caseMaterial": "Нержавеющая сталь, керамический безель",
     "strap": "Стальной браслет",
     "illustration": "classic",
-    "source": "https://www.longines.com/en-us/p/watch-longines-spirit-zulu-time-l3-802-4-63-6"
+    "source": "https://www.longines.com/en-us/p/watch-longines-spirit-zulu-time-l3-802-4-63-6",
+    "photoSources": [
+      {
+        "label": "Галерея модели Longines ↗",
+        "url": "https://www.longines.com/en-us/p/watch-longines-spirit-zulu-time-l3-802-4-63-6"
+      }
+    ]
   },
   {
     "id": "breitling-navitimer-b01-43",
@@ -72,7 +116,13 @@
     "caseMaterial": "Нержавеющая сталь",
     "strap": "Стальной браслет",
     "illustration": "chronograph",
-    "source": "https://www.breitling.com/us-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1A1/"
+    "source": "https://www.breitling.com/us-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1A1/",
+    "photoSources": [
+      {
+        "label": "Галерея модели Breitling ↗",
+        "url": "https://www.breitling.com/gb-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1A1/"
+      }
+    ]
   },
   {
     "id": "audemars-piguet-royal-oak-41",
@@ -87,7 +137,13 @@
     "caseMaterial": "Нержавеющая сталь",
     "strap": "Стальной браслет",
     "illustration": "classic",
-    "source": "https://www.audemarspiguet.com/jp/ja/watch-collection/royal-oak/15510ST.OO.1320ST.06"
+    "source": "https://www.audemarspiguet.com/jp/ja/watch-collection/royal-oak/15510ST.OO.1320ST.06",
+    "photoSources": [
+      {
+        "label": "Галерея Royal Oak ↗",
+        "url": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.06"
+      }
+    ]
   },
   {
     "id": "patek-philippe-calatrava-6119g",
@@ -102,6 +158,12 @@
     "caseMaterial": "Белое золото",
     "strap": "Ремешок из кожи аллигатора",
     "illustration": "classic",
-    "source": "https://www.patek.com/en/collection/calatrava/6119g-001"
+    "source": "https://www.patek.com/en/collection/calatrava/6119g-001",
+    "photoSources": [
+      {
+        "label": "Галерея Calatrava ↗",
+        "url": "https://www.patek.com/en/collection/calatrava/6119g-001"
+      }
+    ]
   }
 ]
