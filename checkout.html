@@ -6,6 +6,7 @@
   <title>Оформление заказа — Clock Shop</title>
   <link rel="stylesheet" href="styles/site.css">
   <link rel="stylesheet" href="styles/navigation.css">
+  <link rel="stylesheet" href="styles/checkout.css">
   <script type="module" src="scripts/cart-count.mjs"></script>
   <script type="module" src="scripts/checkout.js"></script>
 </head>
@@ -27,6 +28,13 @@
       <a class="text-button" href="index.html#collection">К коллекции →</a>
     </div>
     <div class="shop-layout" id="checkout-layout" hidden>
+      <aside class="shop-panel shop-summary" aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">Состав заказа</h2>
+        <ul class="shop-list" id="checkout-items"></ul>
+        <p class="shop-total" id="checkout-total"></p>
+        <p class="shop-note">Оплата учебная. Деньги не списываются.</p>
+      </aside>
+
       <form class="shop-panel" id="checkout-form" aria-labelledby="checkout-form-title" novalidate>
         <h2 id="checkout-form-title">Данные для заказа</h2>
         <p class="shop-note">Используйте тестовые данные. Все поля обязательны.</p>
@@ -55,12 +63,6 @@
         <a class="text-button" href="index.html#collection">Вернуться к коллекции →</a>
       </section>
 
-      <aside class="shop-panel shop-summary" aria-labelledby="checkout-summary-title">
-        <h2 id="checkout-summary-title">Состав заказа</h2>
-        <ul class="shop-list" id="checkout-items"></ul>
-        <p class="shop-total" id="checkout-total"></p>
-        <p class="shop-note">Оплата учебная. Деньги не списываются.</p>
-      </aside>
     </div>
     <noscript>Включите JavaScript, чтобы оформить учебный заказ.</noscript>
   </main>
