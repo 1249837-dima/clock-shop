@@ -1,4 +1,5 @@
 import { filterWatches, readPriceRange } from "./catalog-filters.mjs";
+import { collectionUrl, readCatalogFilters, updateCatalogAddress, writeCatalogFilters } from "./catalog-url.mjs";
 import { MAX_QUANTITY, readCart, saveCart, setQuantity } from "./cart-state.mjs";
 import { findWatch, productUrl } from "./product-route.mjs";
 import { fetchWatches, formatByn } from "./shop-data.mjs";
@@ -12,7 +13,7 @@ mechanismToggle?.addEventListener("click", () => {
   mechanismToggle.setAttribute("aria-pressed", String(exploded));
 });
 
-function createCard(watch, template) {
+function createCard(watch, template, params) {
   const card = template.content.cloneNode(true);
   card.querySelector(".watch-illustration").dataset.style = watch.illustration;
   card.querySelector(".watch-brand").textContent = watch.brand;
@@ -20,7 +21,8 @@ function createCard(watch, template) {
   card.querySelector(".watch-summary").textContent = `${watch.size} · ${watch.winding}`;
   card.querySelector(".watch-price").textContent = formatByn(watch.price);
   const link = card.querySelector(".watch-open");
-  link.href = productUrl(watch.id);
+  link.href = productUrl(watch.id, params);
+  link.dataset.watchId = watch.id;
   link.setAttribute("aria-label", `Подробнее о ${watch.brand} ${watch.name}`);
   return card;
 }
@@ -40,6 +42,30 @@ function showCatalog(watches, status) {
     brandFilter.add(new Option(brand, brand));
   }
 
+  const initialAddress = new URL(location.href);
+  const returningWatch = initialAddress.searchParams.get("watch") ?? history.state?.catalogWatch;
+
+  function restoreFilters() {
+    const state = readCatalogFilters(location.search);
+    brandFilter.value = brands.includes(state.brand) ? state.brand : "";
+    search.value = state.query;
+    minPrice.value = state.min;
+    maxPrice.value = state.max;
+    sort.value = state.sort;
+  }
+
+  function restoreWatchFocus(watchId) {
+    if (!watchId) return;
+    requestAnimationFrame(() => {
+      const link = Array.from(grid.querySelectorAll(".watch-open"))
+        .find((element) => element.dataset.watchId === watchId);
+      if (link) {
+        link.focus({ preventScroll: true });
+        link.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
+
   function renderCatalog() {
     const range = readPriceRange(minPrice.value, maxPrice.value);
     let error = range.error;
@@ -51,6 +77,16 @@ function showCatalog(watches, status) {
     minPrice.setAttribute("aria-invalid", String(Boolean(error)));
     maxPrice.setAttribute("aria-invalid", String(Boolean(error)));
 
+    const state = {
+      brand: brandFilter.value,
+      query: search.value.trim(),
+      min: error ? "" : minPrice.value,
+      max: error ? "" : maxPrice.value,
+      sort: sort.value,
+    };
+    const url = updateCatalogAddress(new URL(location.href), state);
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+
     if (error) {
       grid.replaceChildren();
       status.textContent = "";
@@ -58,14 +94,15 @@ function showCatalog(watches, status) {
     }
 
     const matchingWatches = filterWatches(watches, {
-      brand: brandFilter.value,
-      query: search.value,
+      brand: state.brand,
+      query: state.query,
       min: range.min,
       max: range.max,
-      sort: sort.value,
+      sort: state.sort,
     });
 
-    grid.replaceChildren(...matchingWatches.map((watch) => createCard(watch, template)));
+    const params = writeCatalogFilters(state);
+    grid.replaceChildren(...matchingWatches.map((watch) => createCard(watch, template, params)));
     status.textContent = matchingWatches.length
       ? `Моделей в подборке: ${matchingWatches.length}`
       : "Модели не найдены. Измените запрос или сбросьте фильтры.";
@@ -73,13 +110,35 @@ function showCatalog(watches, status) {
 
   filters.addEventListener("submit", (event) => event.preventDefault());
   filters.addEventListener("input", renderCatalog);
-  filters.addEventListener("reset", () => requestAnimationFrame(renderCatalog));
+  filters.addEventListener("reset", () => {
+    history.replaceState({ ...history.state, catalogWatch: null }, "");
+    requestAnimationFrame(renderCatalog);
+  });
+  grid.addEventListener("click", (event) => {
+    const link = event.target.closest(".watch-open");
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      history.replaceState({ ...history.state, catalogWatch: link.dataset.watchId }, "");
+    }
+  });
+  window.addEventListener("popstate", () => {
+    restoreFilters();
+    renderCatalog();
+    restoreWatchFocus(history.state?.catalogWatch);
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restoreWatchFocus(history.state?.catalogWatch);
+  });
+  restoreFilters();
   renderCatalog();
   filters.hidden = false;
+  restoreWatchFocus(returningWatch);
 }
 
 function showProduct(watches, status) {
   const watch = findWatch(watches, window.location.search);
+  for (const link of document.querySelectorAll('a[href="index.html#collection"]')) {
+    link.href = collectionUrl(location.search, watch?.id);
+  }
   if (!watch) {
     status.textContent = "Модель не найдена. Выберите часы в коллекции.";
     return;

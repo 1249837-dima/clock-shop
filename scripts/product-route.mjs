@@ -1,5 +1,7 @@
-export function productUrl(watchId) {
-  return `product.html?${new URLSearchParams({ id: watchId })}`;
+export function productUrl(watchId, filters) {
+  const params = new URLSearchParams(filters);
+  params.set("id", watchId);
+  return `product.html?${params}`;
 }
 
 export function findWatch(watches, queryString) {
