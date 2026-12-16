@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — Clock Shop</title>
+  <link rel="stylesheet" href="styles/site.css">
+  <script type="module" src="scripts/cart.js"></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="index.html">CLOCK SHOP</a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="index.html#collection">Коллекция</a>
+      <a href="cart.html" aria-current="page">Корзина</a>
+    </nav>
+  </header>
+
+  <main class="shop-page frame">
+    <a class="product-back" href="index.html#collection">← К коллекции</a>
+    <h1>Корзина</h1>
+    <p class="shop-status" id="cart-status" role="status">Загружаем корзину…</p>
+    <div class="shop-panel" id="cart-empty" hidden>
+      <p>Корзина пока пуста.</p>
+      <a class="text-button" href="index.html#collection">Выбрать часы →</a>
+    </div>
+    <div class="shop-layout" id="cart-content" hidden>
+      <section class="shop-panel" aria-labelledby="cart-items-title">
+        <h2 id="cart-items-title">Товары</h2>
+        <ul class="shop-list" id="cart-items"></ul>
+      </section>
+      <aside class="shop-panel shop-summary" aria-labelledby="cart-summary-title">
+        <h2 id="cart-summary-title">Итого</h2>
+        <p class="shop-total" id="cart-total"></p>
+        <p class="shop-note">Цены указаны для учебной демонстрации.</p>
+      </aside>
+    </div>
+    <noscript>Включите JavaScript, чтобы открыть корзину.</noscript>
+  </main>
+
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <a class="cart-item-name"></a>
+      <p class="cart-subtotal"></p>
+      <label class="cart-quantity-label">Количество
+        <input class="cart-quantity" type="number" min="1" step="1" inputmode="numeric" required>
+      </label>
+      <button class="text-button cart-remove" type="button">Удалить</button>
+    </li>
+  </template>
+
+  <footer class="site-footer frame">
+    <a class="wordmark" href="index.html">CLOCK SHOP</a>
+    <p>Учебный проект по ТРПО</p>
+  </footer>
+</body>
+</html>
