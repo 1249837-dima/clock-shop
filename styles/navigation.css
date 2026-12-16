@@ -1,0 +1,24 @@
+.site-header .wordmark { white-space: nowrap; }
+.site-header .site-nav {
+  align-items: baseline;
+  column-gap: clamp(8px, 2.5vw, 20px);
+  font-size: clamp(13px, 2.5vw, 16px);
+}
+.site-nav [data-cart-link] { white-space: nowrap; }
+.cart-count {
+  display: inline-grid;
+  min-width: 1.65em;
+  min-height: 1.65em;
+  place-items: center;
+  margin-inline-start: .2em;
+  padding-inline: .25em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .82em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 400px) {
+  .site-header { column-gap: 8px; }
+  .site-header .wordmark { font-size: 15px; letter-spacing: .12em; }
+}
