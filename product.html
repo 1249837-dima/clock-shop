@@ -6,6 +6,7 @@
   <title>Модель часов — Clock Shop</title>
   <link rel="stylesheet" href="styles/site.css">
   <link rel="stylesheet" href="styles/navigation.css">
+  <link rel="stylesheet" href="styles/watch-media.css">
   <script type="module" src="scripts/cart-count.mjs"></script>
   <script type="module" src="scripts/catalog.js"></script>
 </head>
@@ -22,9 +23,15 @@
     <a class="product-back" href="index.html#collection">← К коллекции</a>
     <p class="product-status" id="product-status" role="status">Загружаем модель…</p>
     <article class="product-details" id="product-details" aria-labelledby="watch-title" hidden>
-      <div class="watch-illustration" aria-hidden="true">
-        <div class="mini-watch"><span></span></div>
-      </div>
+      <section class="watch-gallery" aria-labelledby="photo-title">
+        <h2 id="photo-title">Фотографии модели</h2>
+        <figure hidden></figure>
+        <ul class="photo-sources"></ul>
+        <dialog class="watch-photo-dialog" aria-label="Фотография часов">
+          <button type="button" class="button button-dark" autofocus>Закрыть</button>
+          <div class="photo-preview"></div>
+        </dialog>
+      </section>
       <div class="product-info">
         <p class="watch-brand" id="watch-brand"></p>
         <h1 id="watch-title"></h1>

@@ -7,6 +7,7 @@
   <title>Clock Shop — механические часы</title>
   <link rel="stylesheet" href="styles/site.css">
   <link rel="stylesheet" href="styles/navigation.css">
+  <link rel="stylesheet" href="styles/watch-media.css">
   <script type="module" src="scripts/cart-count.mjs"></script>
   <script type="module" src="scripts/catalog.js"></script>
 </head>
@@ -40,6 +41,26 @@
         </div>
       </div>
     </section>
+
+    <details class="mechanism-study frame">
+      <summary>Прототип сцены разбора</summary>
+      <div class="mechanism-keyframes">
+        <figure>
+          <div class="keyframe keyframe-start">
+            <img src="assets/mechanism-keyframes.png" width="1536" height="1024" loading="lazy"
+              alt="Собранные часы с круглым стальным корпусом и кожаным ремешком">
+          </div>
+          <figcaption>Собранные часы</figcaption>
+        </figure>
+        <figure>
+          <div class="keyframe keyframe-end">
+            <img src="assets/mechanism-keyframes.png" width="1536" height="1024" loading="lazy"
+              alt="Слева направо: стекло, безель, стрелки, циферблат, механизм и корпус">
+          </div>
+          <figcaption>Часы в разборе</figcaption>
+        </figure>
+      </div>
+    </details>
 
     <section class="collection frame" id="collection" aria-labelledby="collection-title">
       <div class="collection-heading">
@@ -87,9 +108,7 @@
 
   <template id="watch-template">
     <article class="watch-card">
-      <div class="watch-illustration" aria-hidden="true">
-        <div class="mini-watch"><span></span></div>
-      </div>
+      <figure class="watch-card-media"></figure>
       <div class="watch-content">
         <p class="watch-brand"></p>
         <h3 class="watch-name"></h3>
