@@ -3,6 +3,7 @@ import { collectionUrl, readCatalogFilters, updateCatalogAddress, writeCatalogFi
 import { MAX_QUANTITY, readCart, saveCart, setQuantity } from "./cart-state.mjs";
 import { findWatch, productUrl } from "./product-route.mjs";
 import { fetchWatches, formatByn } from "./shop-data.mjs";
+import { showCardMedia, showProductMedia } from "./watch-media.mjs";
 
 const grid = document.querySelector("#catalog-grid");
 const mechanism = document.querySelector("#mechanism");
@@ -15,7 +16,9 @@ mechanismToggle?.addEventListener("click", () => {
 
 function createCard(watch, template, params) {
   const card = template.content.cloneNode(true);
-  card.querySelector(".watch-illustration").dataset.style = watch.illustration;
+  const illustration = card.querySelector(".watch-illustration");
+  if (illustration) illustration.dataset.style = watch.illustration;
+  showCardMedia(card.querySelector(".watch-card-media"), watch);
   card.querySelector(".watch-brand").textContent = watch.brand;
   card.querySelector(".watch-name").textContent = watch.name;
   card.querySelector(".watch-summary").textContent = `${watch.size} · ${watch.winding}`;
@@ -146,7 +149,9 @@ function showProduct(watches, status) {
 
   const product = document.querySelector("#product-details");
   document.title = `${watch.brand} ${watch.name} — Clock Shop`;
-  product.querySelector(".watch-illustration").dataset.style = watch.illustration;
+  const illustration = product.querySelector(".watch-illustration");
+  if (illustration) illustration.dataset.style = watch.illustration;
+  showProductMedia(product.querySelector(".watch-gallery"), watch);
   product.querySelector("#watch-brand").textContent = watch.brand;
   product.querySelector("#watch-title").textContent = watch.name;
   product.querySelector("#watch-price").textContent = formatByn(watch.price);
