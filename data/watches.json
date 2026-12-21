@@ -48,8 +48,25 @@
     "source": "https://media.omegawatches.com/documents/manuals/31030425001002_User_Manual_EN.pdf",
     "photoSources": [
       {
-        "label": "Галерея модели Omega ↗",
-        "url": "https://www.omegawatches.com.hk/en-hk/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002"
+        "label": "Галерея и видеоролик у Omega ↗",
+        "url": "https://www.omegawatches.com/es-es/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002"
+      },
+      {
+        "label": "Фото на запястье · Vintage Watch Specialist ↗",
+        "url": "https://vintagewatchspecialist.com/products/omega-speedmaster-professional-sapphire-sandwich-model-ref-310-30-42-50-01-002-2021"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/omega-speedmaster-moonwatch-collection.webp",
+        "width": 762,
+        "height": 1000,
+        "scope": "collection",
+        "alt": "Omega Speedmaster Professional, часы из той же серии",
+        "author": "Torsten Bolten",
+        "source": "https://commons.wikimedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front_(cropped).jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
       }
     ]
   },
@@ -66,6 +83,27 @@
     "caseMaterial": "Сталь",
     "strap": "Стальной браслет и сменный кожаный ремешок",
     "illustration": "square",
+    "wristVideo": {
+      "player": "https://embed.vhx.tv/videos/2770869?color=192720&playsinline=1",
+      "source": "https://watch.the1916company.com/videos/cartier-santos-de-cartier-medium-wssa0029",
+      "author": "The 1916 Company"
+    },
+    "tryOn": {
+      "model": "santos-medium",
+      "defaultStrap": "steel",
+      "straps": [
+        {
+          "id": "steel",
+          "label": "Стальной браслет",
+          "preview": "assets/santos-steel.webp"
+        },
+        {
+          "id": "leather",
+          "label": "Кожаный ремешок",
+          "preview": "assets/santos-leather.webp"
+        }
+      ]
+    },
     "source": "https://www.cartier.com/en-us/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029.html",
     "photoSources": [
       {
@@ -79,6 +117,19 @@
       {
         "label": "На запястье · National Jewellers ↗",
         "url": "https://nationaljewellers.ca/products/santos-de-cartier-medium-model-steel"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/cartier-santos-medium-collection.webp",
+        "width": 733,
+        "height": 1000,
+        "scope": "collection",
+        "alt": "Cartier Santos de Cartier · часы из той же серии",
+        "author": "Pittigrilli",
+        "source": "https://commons.wikimedia.org/wiki/File:Cartier_Santos_wristwatch.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -101,6 +152,19 @@
         "label": "Галерея модели Longines ↗",
         "url": "https://www.longines.com/en-us/p/watch-longines-spirit-zulu-time-l3-802-4-63-6"
       }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/longines-spirit-zulu-time-39-collection.webp",
+        "width": 904,
+        "height": 1000,
+        "scope": "collection",
+        "alt": "Longines Spirit Zulu Time · часы из той же серии",
+        "author": "Clyde94",
+        "source": "https://commons.wikimedia.org/wiki/File:Longines_Spirit_Zulu_Time.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     ]
   },
   {
@@ -121,6 +185,19 @@
       {
         "label": "Галерея модели Breitling ↗",
         "url": "https://www.breitling.com/gb-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1A1/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/breitling-navitimer-b01-43-collection.webp",
+        "width": 960,
+        "height": 960,
+        "scope": "collection",
+        "alt": "Breitling Navitimer B01 Chronograph 43 · часы из той же серии",
+        "author": "Torsten Bolten",
+        "source": "https://commons.wikimedia.org/wiki/File:Breitling_Navitimer_chronograph_watch.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },
@@ -143,6 +220,19 @@
         "label": "Галерея Royal Oak ↗",
         "url": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.06"
       }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/audemars-piguet-royal-oak-41-collection.webp",
+        "width": 960,
+        "height": 651,
+        "scope": "collection",
+        "alt": "Audemars Piguet Royal Oak Selfwinding · часы из той же серии",
+        "author": "Magnus26",
+        "source": "https://commons.wikimedia.org/wiki/File:Audemars_2385_Royal_Oak_resized.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     ]
   },
   {
@@ -163,6 +253,613 @@
       {
         "label": "Галерея Calatrava ↗",
         "url": "https://www.patek.com/en/collection/calatrava/6119g-001"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/patek-philippe-calatrava-6119g-collection.webp",
+        "width": 716,
+        "height": 1000,
+        "scope": "collection",
+        "alt": "Patek Philippe Calatrava · часы из той же серии",
+        "author": "Clyde94",
+        "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_Calatrava,_dress_watch_per_eccellenza.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "rolex-air-king-126900",
+    "brand": "Rolex",
+    "name": "Air-King",
+    "reference": "126900",
+    "price": 28500,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "40 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Сталь Oystersteel",
+    "strap": "Стальной браслет",
+    "illustration": "classic",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolex_Air-King_ref._126900,_risalente_al_2022.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Rolex_Air-King_ref._126900,_risalente_al_2022.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/rolex-air-king-126900.webp",
+        "width": 724,
+        "height": 1000,
+        "alt": "Rolex Air-King",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Air-King_ref._126900,_risalente_al_2022.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "rolex-oyster-perpetual-126000",
+    "brand": "Rolex",
+    "name": "Oyster Perpetual 36",
+    "reference": "126000",
+    "price": 24000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "36 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Сталь Oystersteel",
+    "strap": "Стальной браслет",
+    "illustration": "classic",
+    "source": "https://commons.wikimedia.org/wiki/File:Quadrante_Med_Blue_del_Rolex_Oyster_Perpetual_ref._126000.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Quadrante_Med_Blue_del_Rolex_Oyster_Perpetual_ref._126000.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/rolex-oyster-perpetual-126000.webp",
+        "width": 960,
+        "height": 640,
+        "alt": "Rolex Oyster Perpetual 36",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Quadrante_Med_Blue_del_Rolex_Oyster_Perpetual_ref._126000.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "rolex-explorer-ii-1655",
+    "brand": "Rolex",
+    "name": "Explorer II",
+    "reference": "1655",
+    "price": 46000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "39 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "diver",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolex_Explorer_II_del_1972,_ref._1655,_ribattezzato_%22Freccione%22.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Rolex_Explorer_II_del_1972,_ref._1655,_ribattezzato_%22Freccione%22.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/rolex-explorer-ii-1655.webp",
+        "width": 793,
+        "height": 1000,
+        "alt": "Rolex Explorer II",
+        "author": "Clyde94",
+        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Explorer_II_del_1972,_ref._1655,_ribattezzato_%22Freccione%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "rolex-gmt-master-ii-16710",
+    "brand": "Rolex",
+    "name": "GMT-Master II Coke",
+    "reference": "16710",
+    "price": 39500,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "40 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "diver",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT-Master_II_ref._16710_Coke.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Rolex_GMT-Master_II_ref._16710_Coke.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/rolex-gmt-master-ii-16710.webp",
+        "width": 960,
+        "height": 856,
+        "alt": "Rolex GMT-Master II Coke",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT-Master_II_ref._16710_Coke.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "rolex-cellini-moonphase-50535",
+    "brand": "Rolex",
+    "name": "Cellini Moonphase",
+    "reference": "50535",
+    "price": 73000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "39 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Розовое золото",
+    "strap": "Кожаный ремешок",
+    "illustration": "dress",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_Moonphase_ref._50535.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_Moonphase_ref._50535.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/rolex-cellini-moonphase-50535.webp",
+        "width": 750,
+        "height": 1000,
+        "alt": "Rolex Cellini Moonphase",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_Moonphase_ref._50535.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "rolex-milgauss-1019",
+    "brand": "Rolex",
+    "name": "Milgauss",
+    "reference": "1019",
+    "price": 49000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "38 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "classic",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolex_Milgauss_ref._1019_risalente_a_fine_anni_Ottanta.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Rolex_Milgauss_ref._1019_risalente_a_fine_anni_Ottanta.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/rolex-milgauss-1019.webp",
+        "width": 750,
+        "height": 1000,
+        "alt": "Rolex Milgauss",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Milgauss_ref._1019_risalente_a_fine_anni_Ottanta.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "omega-planet-ocean-blue",
+    "brand": "Omega",
+    "name": "Seamaster Planet Ocean 600M",
+    "reference": "215.30.44.21.03.001",
+    "price": 24800,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "43,5 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "diver",
+    "source": "https://commons.wikimedia.org/wiki/File:Omega_Planet_Ocean_ref._215.30.44.21.03.001.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Omega_Planet_Ocean_ref._215.30.44.21.03.001.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/omega-planet-ocean-blue.webp",
+        "width": 668,
+        "height": 1000,
+        "alt": "Omega Seamaster Planet Ocean 600M",
+        "author": "Bjc157",
+        "source": "https://commons.wikimedia.org/wiki/File:Omega_Planet_Ocean_ref._215.30.44.21.03.001.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "omega-planet-ocean-black",
+    "brand": "Omega",
+    "name": "Seamaster Planet Ocean 600M",
+    "reference": "215.30.44.21.01.001",
+    "price": 24800,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "43,5 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "diver",
+    "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_Planet_Ocean_(Referenz_215.30.44.21.01.001).jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_Planet_Ocean_(Referenz_215.30.44.21.01.001).jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/omega-planet-ocean-black.webp",
+        "width": 750,
+        "height": 1000,
+        "alt": "Omega Seamaster Planet Ocean 600M",
+        "author": "KaiKnight2",
+        "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_Planet_Ocean_(Referenz_215.30.44.21.01.001).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "omega-ploprof-166077",
+    "brand": "Omega",
+    "name": "Seamaster 600 Ploprof",
+    "reference": "166.077",
+    "price": 32000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "55 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Ремешок для дайвинга",
+    "illustration": "diver",
+    "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_600_PloProf_ref._166.077_di_inizio_anni_Settanta.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_600_PloProf_ref._166.077_di_inizio_anni_Settanta.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/omega-ploprof-166077.webp",
+        "width": 750,
+        "height": 1000,
+        "alt": "Omega Seamaster 600 Ploprof",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_600_PloProf_ref._166.077_di_inizio_anni_Settanta.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "omega-speedmaster-145012",
+    "brand": "Omega",
+    "name": "Speedmaster Professional Vintage",
+    "reference": "145.012-67",
+    "price": 36000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "42 мм",
+    "winding": "Ручной завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Винтажное крепление",
+    "illustration": "chronograph",
+    "source": "https://commons.wikimedia.org/wiki/File:Vintage_Omega_Speedmaster_145.012-67.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Vintage_Omega_Speedmaster_145.012-67.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/omega-speedmaster-145012.webp",
+        "width": 960,
+        "height": 640,
+        "alt": "Omega Speedmaster Professional Vintage",
+        "author": "Shane Lin",
+        "source": "https://commons.wikimedia.org/wiki/File:Vintage_Omega_Speedmaster_145.012-67.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "cartier-pasha-2324",
+    "brand": "Cartier",
+    "name": "Pasha C",
+    "reference": "2324",
+    "price": 15900,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "35 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "classic",
+    "source": "https://commons.wikimedia.org/wiki/File:Cartier_Pasha_C_ref._2324_risalente_agli_anni_Duemila.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Cartier_Pasha_C_ref._2324_risalente_agli_anni_Duemila.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/cartier-pasha-2324.webp",
+        "width": 824,
+        "height": 1000,
+        "alt": "Cartier Pasha C",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Cartier_Pasha_C_ref._2324_risalente_agli_anni_Duemila.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "cartier-santos-galbee-1564",
+    "brand": "Cartier",
+    "name": "Santos Galbée",
+    "reference": "1564",
+    "price": 17500,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "29 мм",
+    "winding": "Кварцевый",
+    "caseMaterial": "Сталь и золото",
+    "strap": "Металлический браслет",
+    "illustration": "square",
+    "source": "https://commons.wikimedia.org/wiki/File:Cartier_Santos_Galb%C3%A9e_ref._1564.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Cartier_Santos_Galb%C3%A9e_ref._1564.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/cartier-santos-galbee-1564.webp",
+        "width": 841,
+        "height": 1000,
+        "alt": "Cartier Santos Galbée",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Cartier_Santos_Galb%C3%A9e_ref._1564.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "longines-pulsometer-l2801",
+    "brand": "Longines",
+    "name": "Pulsometer Chronograph",
+    "reference": "L2.801.4.23.2",
+    "price": 11900,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "40 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Кожаный ремешок",
+    "illustration": "chronograph",
+    "source": "https://commons.wikimedia.org/wiki/File:Longines_Column_Wheel_Single_Push_Piece_Pulsometer_Chronograph_ref._L2.801.4.23.2.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Longines_Column_Wheel_Single_Push_Piece_Pulsometer_Chronograph_ref._L2.801.4.23.2.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/longines-pulsometer-l2801.webp",
+        "width": 630,
+        "height": 1000,
+        "alt": "Longines Pulsometer Chronograph",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Longines_Column_Wheel_Single_Push_Piece_Pulsometer_Chronograph_ref._L2.801.4.23.2.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "longines-legend-diver-bronze",
+    "brand": "Longines",
+    "name": "Legend Diver Bronze",
+    "reference": "L3.774.1.50.2",
+    "price": 11200,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "42 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Бронза",
+    "strap": "Кожаный ремешок",
+    "illustration": "diver",
+    "source": "https://commons.wikimedia.org/wiki/File:Wikipedia-DE-Longines-Legend-Diver-Bronze-1024.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Wikipedia-DE-Longines-Legend-Diver-Bronze-1024.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/longines-legend-diver-bronze.webp",
+        "width": 700,
+        "height": 1000,
+        "alt": "Longines Legend Diver Bronze",
+        "author": "Minzoblate",
+        "source": "https://commons.wikimedia.org/wiki/File:Wikipedia-DE-Longines-Legend-Diver-Bronze-1024.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "patek-world-time-5131r",
+    "brand": "Patek Philippe",
+    "name": "World Time",
+    "reference": "5131R-001",
+    "price": 265000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "39,5 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Розовое золото",
+    "strap": "Кожаный ремешок",
+    "illustration": "dress",
+    "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_5131R-001_World_Time_in_Rose_Gold.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_5131R-001_World_Time_in_Rose_Gold.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/patek-world-time-5131r.webp",
+        "width": 667,
+        "height": 1000,
+        "alt": "Patek Philippe World Time",
+        "author": "Scu16M",
+        "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_5131R-001_World_Time_in_Rose_Gold.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "patek-calatrava-officier-3960",
+    "brand": "Patek Philippe",
+    "name": "Calatrava Officier",
+    "reference": "3960",
+    "price": 63500,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "33 мм",
+    "winding": "Ручной завод",
+    "caseMaterial": "Золото",
+    "strap": "Кожаный ремешок",
+    "illustration": "dress",
+    "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_Officier_ref._3960_di_fine_anni_Ottanta.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_Officier_ref._3960_di_fine_anni_Ottanta.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/patek-calatrava-officier-3960.webp",
+        "width": 750,
+        "height": 1000,
+        "alt": "Patek Philippe Calatrava Officier",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_Officier_ref._3960_di_fine_anni_Ottanta.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "tudor-black-bay-58-gold",
+    "brand": "Tudor",
+    "name": "Black Bay 58 18K",
+    "reference": "M79018V",
+    "price": 42000,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "39 мм",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Жёлтое золото",
+    "strap": "Ремешок",
+    "illustration": "diver",
+    "source": "https://commons.wikimedia.org/wiki/File:Tudor_Black_Bay_58_ref._M79018V,_primo_modello_di_casa_Tudor_interamente_in_oro.jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Tudor_Black_Bay_58_ref._M79018V,_primo_modello_di_casa_Tudor_interamente_in_oro.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/tudor-black-bay-58-gold.webp",
+        "width": 583,
+        "height": 1000,
+        "alt": "Tudor Black Bay 58 18K",
+        "author": "EMore98",
+        "source": "https://commons.wikimedia.org/wiki/File:Tudor_Black_Bay_58_ref._M79018V,_primo_modello_di_casa_Tudor_interamente_in_oro.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "tissot-pr516-gl",
+    "brand": "Tissot",
+    "name": "PR 516 GL Automatic",
+    "reference": "PR 516 GL · 1972",
+    "price": 4200,
+    "currency": "BYN",
+    "sizeLabel": "Корпус",
+    "size": "Винтажный корпус",
+    "winding": "Автоматический завод",
+    "caseMaterial": "Нержавеющая сталь",
+    "strap": "Стальной браслет",
+    "illustration": "classic",
+    "source": "https://commons.wikimedia.org/wiki/File:Tissot_Armbanduhr_Automatic_PR_516_GL_(1972).jpg",
+    "photoSources": [
+      {
+        "label": "Сведения о модели",
+        "url": "https://commons.wikimedia.org/wiki/File:Tissot_Armbanduhr_Automatic_PR_516_GL_(1972).jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/watches/tissot-pr516-gl.webp",
+        "width": 928,
+        "height": 1000,
+        "alt": "Tissot PR 516 GL Automatic",
+        "author": "Norbert Pietsch Enpi48",
+        "source": "https://commons.wikimedia.org/wiki/File:Tissot_Armbanduhr_Automatic_PR_516_GL_(1972).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   }
