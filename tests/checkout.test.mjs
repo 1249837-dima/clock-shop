@@ -16,6 +16,10 @@ function createStorage() {
   };
 }
 
+async function loadCatalog() {
+  return JSON.parse(await readFile(new URL("../data/watches.json", import.meta.url), "utf8"));
+}
+
 test("корзина сохраняет количество, пересчитывает сумму и удаляет позиции", () => {
   const storage = createStorage();
   const watches = [{ id: "first", price: 250 }, { id: "second", price: 120 }];
@@ -28,6 +32,49 @@ test("корзина сохраняет количество, пересчиты
   assert.equal(getTotal(getCartItems(readCart(storage), watches)), 120);
   saveCart(storage, []);
   assert.equal(storage.getItem(CART_KEY), null);
+});
+
+test("два ремешка Cartier сохраняются как разные позиции с независимым количеством", async () => {
+  const watches = await loadCatalog();
+  const id = "cartier-santos-medium";
+  const storage = createStorage();
+  let entries = setQuantity([], id, 1, "steel");
+  entries = setQuantity(entries, id, 1, "leather");
+  saveCart(storage, entries);
+
+  const stored = readCart(storage, watches);
+  assert.deepEqual(stored, [
+    { id, quantity: 1, strapId: "steel" },
+    { id, quantity: 1, strapId: "leather" },
+  ]);
+  const items = getCartItems(stored, watches);
+  assert.deepEqual(items.map((item) => item.strap.label), ["Стальной браслет", "Кожаный ремешок"]);
+  assert.equal(getTotal(items), 55800);
+
+  entries = setQuantity(stored, id, 2, "leather");
+  assert.deepEqual(entries.map((entry) => entry.quantity), [1, 2]);
+  assert.equal(getTotal(getCartItems(entries, watches)), 83700);
+  assert.deepEqual(setQuantity(entries, id, 0, "steel"), [{ id, quantity: 2, strapId: "leather" }]);
+});
+
+test("старые и неизвестные варианты Cartier объединяются со стальным браслетом", async () => {
+  const watches = await loadCatalog();
+  const id = "cartier-santos-medium";
+  const storage = createStorage();
+  saveCart(storage, [
+    { id, quantity: 1 },
+    { id, quantity: 1, strapId: "old-option" },
+    { id, quantity: MAX_QUANTITY, strapId: "steel" },
+    { id, quantity: 1, strapId: "leather" },
+    { id: "rolex-datejust-36", quantity: 2, strapId: "leather" },
+  ]);
+  const normalized = readCart(storage, watches);
+  assert.deepEqual(normalized, [
+    { id, quantity: MAX_QUANTITY, strapId: "steel" },
+    { id, quantity: 1, strapId: "leather" },
+    { id: "rolex-datejust-36", quantity: 2 },
+  ]);
+  assert.equal(getCartItems(normalized, watches)[2].strap, undefined);
 });
 
 test("некорректное количество и неизвестные модели не влияют на сумму", () => {

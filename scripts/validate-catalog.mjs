@@ -1,4 +1,7 @@
-import { readFile, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { getTryOn } from "./try-on-state.mjs";
+import { getWristVideo } from "./wrist-video.mjs";
 
 const requiredTextFields = [
   "id", "brand", "name", "reference", "currency", "sizeLabel",
@@ -7,6 +10,8 @@ const requiredTextFields = [
 
 const file = new URL("../data/watches.json", import.meta.url);
 const errors = [];
+const requirePhotos = process.argv.includes("--require-photos");
+const photoOwners = new Map();
 
 function isHttpsAddress(value) {
   try {
@@ -26,10 +31,13 @@ async function validatePhotos(watch, item) {
     errors.push(`${item}: для фотографии нужна ссылка HTTPS на источник и подпись.`);
   }
 
-  if (watch.photos === undefined) return;
+  if (watch.photos === undefined) {
+    if (requirePhotos) errors.push(`${item}: нет встроенного фото для ${watch.brand} ${watch.reference}.`);
+    return false;
+  }
   if (!Array.isArray(watch.photos) || watch.photos.length === 0) {
     errors.push(`${item}: поле photos должно содержать хотя бы одну фотографию.`);
-    return;
+    return false;
   }
 
   for (const [index, photo] of watch.photos.entries()) {
@@ -41,13 +49,24 @@ async function validatePhotos(watch, item) {
     if (![photo?.width, photo?.height].every((value) => Number.isSafeInteger(value) && value > 0)) {
       errors.push(`${caption}: укажите положительные размеры.`);
     }
-    if (typeof photo?.src !== "string" || !/^assets\/[a-z0-9][a-z0-9-]*\.(jpg|webp|avif|png)$/.test(photo.src)) {
+    if (typeof photo?.src !== "string" || !/^assets\/(?:watches\/)?[a-z0-9][a-z0-9-]*\.(jpg|webp|avif|png)$/.test(photo.src)) {
       errors.push(`${caption}: путь должен указывать на изображение в assets/.`);
       continue;
     }
-    const asset = await stat(new URL(`../${photo.src}`, import.meta.url)).catch(() => null);
-    if (!asset?.isFile() || asset.size === 0) errors.push(`${caption}: файл ${photo.src} не найден или пуст.`);
+    const asset = await readFile(new URL(`../${photo.src}`, import.meta.url)).catch(() => null);
+    if (!asset?.length) {
+      errors.push(`${caption}: файл ${photo.src} не найден или пуст.`);
+      continue;
+    }
+    const digest = createHash("sha256").update(asset).digest("hex");
+    const owner = photoOwners.get(digest);
+    if (owner && owner.item !== item) {
+      errors.push(`${caption}: ${photo.src} совпадает с фотографией другой модели (${owner.item}, ${owner.path}).`);
+    } else {
+      photoOwners.set(digest, { item, path: photo.src });
+    }
   }
+  return true;
 }
 
 try {
@@ -57,6 +76,8 @@ try {
   }
 
   const seenIds = new Set();
+  let photographedModels = 0;
+  let tryOnModels = 0;
   for (const [index, watch] of watches.entries()) {
     const item = `Запись ${index + 1}`;
     if (!watch || typeof watch !== "object" || Array.isArray(watch)) {
@@ -89,7 +110,24 @@ try {
     if (watch.currency !== "BYN") {
       errors.push(`${item}: валюта должна быть BYN.`);
     }
-    await validatePhotos(watch, item);
+    if (await validatePhotos(watch, item)) photographedModels++;
+    if (watch.wristVideo !== undefined && !getWristVideo(watch)) {
+      errors.push(`${item}: для видео укажите публичный плеер, страницу издателя и автора.`);
+    }
+    if (watch.tryOn !== undefined) {
+      const options = getTryOn(watch);
+      if (!options) {
+        errors.push(`${item}: проверьте модель 3D, комплект по умолчанию и два разных предпросмотра.`);
+        continue;
+      }
+      for (const { preview } of options.straps) {
+        const image = await readFile(new URL(`../${preview}`, import.meta.url)).catch(() => null);
+        if (image?.toString("ascii", 8, 12) !== "WEBP") {
+          errors.push(`${item}: предпросмотр ${preview} отсутствует или не является WebP.`);
+        }
+      }
+      tryOnModels++;
+    }
   }
 
   if (errors.length > 0) {
@@ -97,6 +135,8 @@ try {
     process.exitCode = 1;
   } else {
     console.log(`Каталог прошёл проверку. Моделей: ${watches.length}.`);
+    console.log(`Со встроенными фотографиями: ${photographedModels} из ${watches.length}.`);
+    console.log(`С выбором ремешка для примерки: ${tryOnModels} из ${watches.length}.`);
   }
 } catch (error) {
   console.error(`Ошибка чтения каталога: ${error.message}`);

@@ -19,5 +19,5 @@ test("сброс убирает параметры фильтров, а пост
 });
 
 test("некорректный диапазон, неизвестная сортировка и внешние ссылки не передаются", () => {
-  assert.equal(collectionUrl("?query=Datejust&min=500&max=100&sort=random&next=https://example.com"), "index.html?query=Datejust#collection");
+  assert.equal(collectionUrl("?query=Datejust&min=500&max=100&sort=random&next=https://example.com"), "catalog.html?query=Datejust#collection");
 });

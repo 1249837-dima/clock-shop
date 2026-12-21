@@ -16,12 +16,12 @@
   gap: 5px 12px;
 }
 
-#checkout-items .order-item span:first-child { flex: 1 1 10rem; overflow-wrap: anywhere; }
-#checkout-items .order-item span:last-child { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.order-item-description { flex: 1 1 10rem; overflow-wrap: anywhere; }
+.order-item-price { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 #checkout-total { font-variant-numeric: tabular-nums; }
 
 @container (max-width: 260px) {
-  #checkout-items .order-item span:first-child { flex-basis: 100%; }
+  .order-item-description { flex-basis: 100%; }
 }
 
 @media (max-width: 700px) {

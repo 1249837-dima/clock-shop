@@ -1,26 +1,36 @@
-import { CART_CHANGE_EVENT, CART_KEY, readCart } from "./cart-state.mjs";
+import { api, watchShop } from "./account-client.mjs";
 
-const link = document.querySelector("[data-cart-link]");
-const badge = link?.querySelector("[data-cart-count]");
+const links = [...document.querySelectorAll("[data-cart-link]")];
+let revision = 0;
 
-function updateCount() {
-  if (!badge) return;
+async function update() {
+  const request = ++revision;
+  let email;
+  let count;
   try {
-    const count = readCart(window.localStorage).reduce((sum, item) => sum + item.quantity, 0);
-    badge.textContent = count;
-    badge.hidden = false;
-    link.setAttribute("aria-label", `Корзина, товаров: ${count}`);
+    ({email} = await api("session"));
+    if (email) {
+      const {entries} = await api("cart");
+      count = entries.reduce((sum,item)=>sum+item.quantity,0);
+    }
   } catch {
-    badge.hidden = true;
-    link.removeAttribute("aria-label");
+    // Links stay usable when the preview server is unavailable.
+  }
+  if (request !== revision) return;
+  for (const link of links) {
+    const badge = link.querySelector("[data-cart-count]");
+    badge.hidden = count === undefined;
+    if (count === undefined) link.removeAttribute("aria-label");
+    else {
+      badge.textContent = count;
+      link.setAttribute("aria-label", `Корзина, товаров: ${count}`);
+    }
+  }
+  for (const label of document.querySelectorAll("[data-account-label]")) {
+    label.textContent = email ? "Профиль" : "Войти";
+    label.dataset.accountLabel = email ? "member" : "";
   }
 }
 
-if (link) {
-  updateCount();
-  window.addEventListener(CART_CHANGE_EVENT, updateCount);
-  window.addEventListener("pageshow", updateCount);
-  window.addEventListener("storage", (event) => {
-    if (event.key === CART_KEY || event.key === null) updateCount();
-  });
-}
+update();
+watchShop(update);

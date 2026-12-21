@@ -26,7 +26,7 @@ export function collectionUrl(search, focusId) {
   const params = writeCatalogFilters(readCatalogFilters(search));
   if (focusId) params.set("watch", focusId);
   const query = params.toString();
-  return `index.html${query ? `?${query}` : ""}#collection`;
+  return `catalog.html${query ? `?${query}` : ""}#collection`;
 }
 
 export function updateCatalogAddress(url, filters) {
