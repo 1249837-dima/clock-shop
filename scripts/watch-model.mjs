@@ -52,12 +52,13 @@ export function roundedBlock(width, height, depth, radius = 0.035) {
 }
 
 function strapPoint(side, t, edge, thickness = 0) {
-  const arc = 2.46 * t;
+  const start = 0.62;
+  const arc = start + (Math.PI - start) * t;
   const halfWidth = 0.64 - 0.15 * t;
   return new THREE.Vector3(
     halfWidth * edge,
-    side * (1.55 * Math.cos(arc) + 1.87 * Math.sin(arc) + Math.sin(arc) * thickness),
-    -0.18 - 1.22 * (1 - Math.cos(arc)) + Math.cos(arc) * thickness,
+    side * (2.50 + thickness) * Math.sin(arc),
+    -0.09 - 1.96 * (Math.cos(start) - Math.cos(arc)) + Math.cos(arc) * thickness,
   );
 }
 
@@ -93,19 +94,24 @@ function addStrap(parent, side) {
 }
 
 function addMetalBand(parent, side, polished, satin) {
-  const outer = roundedBlock(0.37, 0.23, 0.12, 0.036);
-  const inner = roundedBlock(0.45, 0.23, 0.125, 0.037);
-  for (let index = 0; index < 19; index++) {
-    const position = index / 19;
-    const center = strapPoint(side, position, 0, 0.028);
-    const tangent = strapPoint(side, position + 0.012, 0, 0.028).sub(center);
+  // Match each link to the chord of the bracelet, including the tight bends.
+  const count = 16;
+  for (let index = 0; index < count; index++) {
+    const position = index / count;
+    const start = strapPoint(side, position, 0, 0.028);
+    const end = strapPoint(side, (index + 1) / count, 0, 0.028);
+    const tangent = end.clone().sub(start);
+    const length = tangent.length() - 0.008;
+    const edge = 0.43 - position * 0.07;
     const link = new THREE.Group();
-    link.position.copy(center);
+    link.position.lerpVectors(start, end, 0.5);
     link.rotation.x = Math.atan2(tangent.z, tangent.y);
-    const edge = 0.43 - position * 0.10;
+    const outer = roundedBlock(0.39 - position * 0.06, length, 0.145, 0.032);
     mesh(link, outer, satin, -edge);
-    mesh(link, inner, polished);
+    mesh(link, roundedBlock(2 * edge - 0.40 + position * 0.06, length, 0.16, 0.035), polished);
     mesh(link, outer, satin, edge);
+    const pin = new THREE.CylinderGeometry(.036,.036,2 * edge + .398 - position*.06,14);
+    mesh(link, pin, polished, 0, 0, 0).rotation.z = Math.PI/2;
     parent.add(link);
   }
 }
@@ -113,16 +119,16 @@ function addMetalBand(parent, side, polished, satin) {
 function addCase(parent, watch, metal, satin) {
   ring(parent, { outside: 1.49, inside: 1.29, depth: 0.46, bevel: 0.07 }, metal, -0.06);
   ring(parent, { outside: 1.435, inside: 1.16, depth: 0.15 }, satin, -0.36);
-  mesh(parent, disk(1.165, 0.035), darkSteel, 0, 0, -0.42);
+  mesh(parent, disk(1.165, 0.035), brushed, 0, 0, -0.42);
   ring(parent, { outside: 1.155, inside: 1.12, depth: 0.05, bevel: 0.009 }, metal, -0.435);
   for (const side of [-1, 1]) {
     if (/сталь|браслет|металл/i.test(watch?.strap ?? "")) addMetalBand(parent, side, metal, satin);
     else addStrap(parent, side);
     for (const x of [-0.72, 0.72]) {
-      mesh(parent, roundedBlock(0.27, 0.73, 0.27, 0.07), metal, x, side * 1.32, -0.14);
+      mesh(parent, roundedBlock(0.28, 0.89, 0.40, 0.09), metal, x, side * 1.32, -0.085).rotation.x = -side * 0.21;
     }
   }
-  mesh(parent, roundedBlock(1.13, 0.31, 0.14), satin, 0, 0, -2.35);
+  mesh(parent, roundedBlock(1.13, 0.31, 0.14), satin, 0, 0, -3.65);
 
   const crown = mesh(parent, new THREE.CylinderGeometry(0.23, 0.23, 0.30, 48), metal, 1.59, 0, -0.025);
   crown.rotation.z = Math.PI / 2;
@@ -143,6 +149,10 @@ function addScrew(parent, x, y, z, radius = 0.067) {
 }
 
 function addGear(parent, { x, y, radius, teeth, z, offset = 0, material = brass }) {
+  const wheel = new THREE.Group();
+  wheel.position.set(x,y,z);
+  wheel.userData.teeth = teeth;
+  parent.add(wheel);
   const shape = new THREE.Shape();
   for (let i = 0; i < teeth * 4; i++) {
     const angle = offset + i * Math.PI / (2 * teeth);
@@ -158,10 +168,10 @@ function addGear(parent, { x, y, radius, teeth, z, offset = 0, material = brass 
   const gear = new THREE.ExtrudeGeometry(shape, {
     depth: 0.048, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.008, bevelSegments: 1,
   });
-  mesh(parent, gear, material, x, y, z);
+  mesh(wheel, gear, material);
   for (let i = 0; i < 3; i++) {
     const angle = i * Math.PI / 3 + offset;
-    mesh(parent, roundedBlock(radius * 1.22, radius * 0.14, 0.048, 0.012), material, x, y, z + 0.024)
+    mesh(wheel, roundedBlock(radius * 1.22, radius * 0.14, 0.048, 0.012), material, 0, 0, 0.024)
       .rotation.z = angle;
   }
   mesh(parent, disk(radius * 0.25, 0.055, 22), steel, x, y, z + 0.06);
@@ -171,7 +181,7 @@ function addGear(parent, { x, y, radius, teeth, z, offset = 0, material = brass 
 function addMovement(parent) {
   mesh(parent, disk(1.23, 0.19), brushed, 0, 0, -0.14);
   ring(parent, { outside: 1.265, inside: 1.14, depth: 0.11, bevel: 0.019 }, steel, -0.043);
-  mesh(parent, disk(1.12, 0.03), darkSteel, 0, 0, -0.038);
+  mesh(parent, disk(1.12, 0.03), brushed, 0, 0, -0.038);
   for (const [x, y, radius, teeth, offset] of [
     [-0.50, 0.22, 0.51, 36, 0],
     [0.26, 0.21, 0.31, 24, 0.10],
@@ -180,6 +190,10 @@ function addMovement(parent) {
     [0.49, 0.65, 0.22, 18, 0.18],
   ]) {
     addGear(parent, { x, y, radius, teeth, offset, z: 0.003 });
+  }
+  for (let n=0;n<12;n++) {
+    const a=n*Math.PI/6;
+    addScrew(parent,1.19*Math.sin(a),1.19*Math.cos(a),.018,.04);
   }
   mesh(parent, roundedBlock(0.87, 0.17, 0.10, 0.035), brushed, 0.11, 0.78, 0.075).rotation.z = 0.28;
   mesh(parent, roundedBlock(0.52, 0.16, 0.095, 0.035), brushed, -0.74, -0.43, 0.074).rotation.z = -0.87;
@@ -192,27 +206,27 @@ function dialTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1024;
   const context = canvas.getContext("2d");
-  const gradient = context.createRadialGradient(410, 355, 35, 510, 510, 710);
-  gradient.addColorStop(0, "#eee8d7");
-  gradient.addColorStop(0.7, "#bdb49f");
-  gradient.addColorStop(1, "#898579");
+  const gradient = context.createRadialGradient(408, 295, 15, 512, 512, 510);
+  gradient.addColorStop(0, "#206aa0");
+  gradient.addColorStop(0.7, "#073459");
+  gradient.addColorStop(1, "#041525");
   context.fillStyle = gradient;
   context.fillRect(0, 0, 1024, 1024);
   context.translate(512, 512);
-  context.strokeStyle = "rgba(255,255,255,0.07)";
-  for (let i = 0; i < 240; i++) {
-    const angle = (i / 240) * Math.PI * 2;
+  for (let i = 0; i < 1800; i++) {
+    const angle = (i / 1800) * Math.PI * 2;
+    context.strokeStyle = i % 3 ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.14)";
     context.beginPath();
     context.moveTo(Math.cos(angle) * 29, Math.sin(angle) * 29);
     context.lineTo(Math.cos(angle) * 510, Math.sin(angle) * 510);
     context.stroke();
   }
   context.textAlign = "center";
-  context.fillStyle = "#182331";
-  context.font = "36px Georgia";
-  context.fillText("CLOCK SHOP", 0, -165);
-  context.font = "21px Arial";
-  context.fillText("MECHANICAL", 0, 181);
+  context.fillStyle = "#e3edf3";
+  context.font = "42px Georgia";
+  context.fillText("Clock Shop", 0, -176);
+  context.font = "18px Arial";
+  context.fillText("M E C H A N I C A L", 0, 192);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
@@ -227,16 +241,26 @@ function addDial(parent, watch) {
     map: sport ? null : dialTexture(), color: dialColor,
     metalness: 0.17, roughness: 0.52,
   });
-  mesh(parent, new THREE.CircleGeometry(1.335, 96), face, 0, 0, 0.012);
+  mesh(parent, new THREE.CircleGeometry(1.335, 96), face, 0, 0, 0.012).name = "sunburst";
+  mesh(parent, disk(.141,.012),darkSteel,0,0,.022);
+  mesh(parent, disk(.066,.015),steel,0,0,.033);
+  const inset = new THREE.BoxGeometry(0.052, 0.19, 0.008);
   const minute = new THREE.BoxGeometry(0.014, 0.055, 0.015);
-  const hour = roundedBlock(0.07, 0.22, 0.036, 0.012);
+  const hour = roundedBlock(0.096, 0.26, 0.036, 0.012);
   for (let i = 0; i < 60; i++) {
     const angle = i * Math.PI / 30;
     const isHour = i % 5 === 0;
     const radius = isHour ? 1.105 : 1.263;
-    const mark = mesh(parent, isHour ? hour : minute, isHour ? (sport ? enamel : steel) : brushed,
+    const mark = mesh(parent, isHour ? hour : minute, isHour ? (sport ? enamel : steel) : enamel,
       Math.sin(angle) * radius, Math.cos(angle) * radius, isHour ? 0.034 : 0.025);
     mark.rotation.z = -angle;
+    if (isHour) mesh(mark, inset, enamel, 0, 0, 0.019);
+    if (i % 15 === 0) {
+      const pair = mark.clone();
+      mark.translateX(-0.054);
+      pair.translateX(0.054);
+      parent.add(pair);
+    }
   }
   ring(parent, { outside: 1.325, inside: 1.307, depth: 0.023, bevel: 0.003 }, brushed, 0.025);
   if (style === "chronograph") {
@@ -266,14 +290,16 @@ function addHands(parent, finish = lacquer) {
     });
     const pointer = mesh(parent, geometry, finish, 0, 0, z);
     pointer.rotation.z = -angle;
-    mesh(pointer, new THREE.BoxGeometry(width * 0.15, length * 0.52, 0.01), enamel, 0, length * 0.46, 0.034);
+    mesh(pointer, new THREE.BoxGeometry(width * 0.43, length * 0.57, 0.01), enamel, 0, length * 0.46, 0.034);
   }
   hand(0.72, 0.12, 5.27, 0);
-  hand(1.05, 0.091, 1.01, 0.045);
+  hand(1.05, 0.091, 0.88, 0.045);
   const seconds = new THREE.Group();
-  seconds.rotation.z = Math.PI * 0.56;
+  seconds.rotation.z = Math.PI * 0.85;
   parent.add(seconds);
-  mesh(seconds, new THREE.BoxGeometry(0.015, 1.35, 0.018), brass, 0, 0.44, 0.091);
+  mesh(seconds, new THREE.BoxGeometry(0.015, 1.45, 0.018), gold, 0, 0.48, 0.091);
+  const counterweight = ring(seconds, { outside: 0.058, inside: 0.035, depth: 0.012, bevel: 0.003 }, gold, 0.092);
+  counterweight.position.y = -0.25;
   mesh(parent, disk(0.084, 0.066, 36), lacquer, 0, 0, 0.094);
   mesh(parent, disk(0.036, 0.029, 24), steel, 0, 0, 0.13);
 }
@@ -290,9 +316,11 @@ export function createWatch(watch) {
   addCase(parts.case, watch, metal, warm ? goldSatin : brushed);
   addMovement(parts.movement);
   addDial(parts.dial, watch);
-  addHands(parts.hands, warm ? gold : lacquer);
+  addHands(parts.hands, steel);
   const bezel = watch?.illustration === "diver" ? lacquer : metal;
   ring(parts.bezel, { outside: 1.505, inside: 1.345, depth: 0.17, bevel: 0.045 }, bezel, 0);
+  ring(parts.bezel, { outside: 1.38, inside: 1.345, depth: 0.028, bevel: 0.006 }, steel, 0.078);
+  ring(parts.bezel, { outside: 1.49, inside: 1.395, depth: 0.032, bevel: 0.014 }, brushed, 0.079);
   if (watch?.illustration === "diver") {
     const tick = new THREE.BoxGeometry(.024,.068,.015);
     for (let i=0;i<60;i+=5) {
@@ -304,7 +332,7 @@ export function createWatch(watch) {
   ring(parts.glass, { outside: 1.354, inside: 1.322, depth: 0.07, bevel: 0.012 }, brushed, 0);
   const sapphire = new THREE.MeshPhysicalMaterial({
     color: 0xc3e6ee, metalness: 0.05, roughness: 0.12, clearcoat: 1,
-    transparent: true, opacity: 0.23, depthWrite: false, side: THREE.DoubleSide,
+    transparent: true, opacity: 0.055, depthWrite: false, side: THREE.DoubleSide,
   });
   mesh(parts.glass, disk(1.329, 0.035), sapphire);
   return { root, parts };

@@ -10,6 +10,7 @@ let frame;
 let introStart;
 let autoplay=scrollY<12 && !motion.matches;
 let last=-1;
+let previousTime;
 
 function render(progress) {
   if (progress === last) return;
@@ -35,7 +36,14 @@ function draw(time) {
     }
   }
   autoplay=false;
-  render(scroll);
+  // Ease into scroll control even when the intro is interrupted mid-flight.
+  const dt = Math.min(64, time - (previousTime ?? time - 16));
+  previousTime = time;
+  if (last < 0 || Math.abs(last-scroll) < 0.001) render(scroll);
+  else {
+    render(last + (scroll-last) * (1-Math.exp(-dt/95)));
+    queue();
+  }
 }
 
 function queue() {
@@ -56,6 +64,17 @@ try {
   canvas.hidden=false;
   viewer=mountWatch(canvas);
   preview.hidden=true;
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    preview.hidden=false;
+    canvas.style.visibility="hidden";
+    track.removeAttribute("data-scene-scroll");
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    canvas.style.visibility="";
+    preview.hidden=true;
+    resize();
+  });
   last=-1;
 } catch {
   canvas.hidden=true;
