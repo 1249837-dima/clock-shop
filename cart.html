@@ -9,6 +9,7 @@
   <script type="module" src="scripts/cart-count.mjs"></script>
   <script type="module" src="scripts/site-navigation.mjs"></script>
   <script type="module" src="scripts/cart.js"></script>
+  <link rel="stylesheet" href="styles/atelier.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -18,8 +19,9 @@
       <nav class="site-nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <a href="catalog.html">Коллекция</a>
+        <a href="wardrobe.html">Подбор часов</a>
         <a href="movement.html">Устройство часов</a>
-        <a href="about.html">О проекте</a>
+        <a href="about.html">О нас</a>
       </nav>
       <div class="header-actions">
         <a class="header-account" href="profile.html" data-account-link><svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#user"></use></svg><span data-account-label>Войти</span></a>
@@ -38,8 +40,9 @@
       <nav aria-label="Мобильная навигация">
         <a href="index.html">Главная <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
         <a href="catalog.html">Коллекция <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
+        <a href="wardrobe.html">Подбор часов <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
         <a href="movement.html">Устройство часов <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
-        <a href="about.html">О проекте <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
+        <a href="about.html">О нас <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
         <a href="cart.html" data-cart-link aria-current="page">Корзина <span class="cart-count" data-cart-count aria-hidden="true" hidden></span><svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
         <a href="profile.html" data-account-link><span data-account-label>Войти</span><svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#user"></use></svg></a>
       </nav>
@@ -63,7 +66,6 @@
       <aside class="shop-panel shop-summary" data-reveal aria-labelledby="cart-summary-title">
         <h2 id="cart-summary-title">Итого</h2>
         <p class="shop-total" id="cart-total"></p>
-        <p class="shop-note">Цены указаны для учебной демонстрации.</p>
         <a class="button button-dark" href="checkout.html">Оформить заказ <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-right"></use></svg></a>
       </aside>
     </div>
@@ -81,9 +83,11 @@
         </div>
       </div>
       <p class="cart-subtotal"></p>
-      <label class="cart-quantity-label">Количество
+      <div class="cart-quantity-label">
+        <button type="button" data-step="-1"><svg class="icon" aria-hidden="true"><use href="assets/iconsax.svg#minus"></use></svg></button>
         <input class="cart-quantity" type="number" min="1" step="1" inputmode="numeric" required>
-      </label>
+        <button type="button" data-step="1"><svg class="icon" aria-hidden="true"><use href="assets/iconsax.svg#add"></use></svg></button>
+      </div>
       <button class="text-button cart-remove" type="button">Удалить</button>
     </li>
   </template>
@@ -93,23 +97,24 @@
       <div class="footer-main" data-reveal>
         <div class="footer-about">
           <h2><a class="wordmark" href="index.html">Clock<span>Shop</span></a></h2>
-          <p>Учебная витрина механических часов. Здесь можно изучить устройство часов, сравнить модели и оформить демонстрационный заказ.</p>
+          <p>Механические часы от классических моделей с ручным заводом до спортивных хронографов.</p>
         </div>
         <nav class="footer-nav" aria-label="Навигация в подвале">
           <h3>Разделы</h3>
           <a href="catalog.html#collection">Коллекция</a>
+          <a href="wardrobe.html">Подбор часов</a>
           <a href="movement.html">Устройство часов</a>
           <a href="cart.html">Корзина</a>
         </nav>
         <div class="footer-nav">
-          <h3>О проекте</h3>
-          <a href="https://github.com/1249837-dima/clock-shop">Репозиторий проекта <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#external"></use></svg></a>
-          <a href="about.html#media">Материалы проекта <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#external"></use></svg></a>
-          <p>Цены указаны в BYN. Оплата учебная.</p>
+          <h3>О нас</h3>
+          <a href="about.html">О Clock Shop</a>
+          <a href="about.html#media">Фотографии и материалы <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#external"></use></svg></a>
+          <p>Цены указаны в BYN.</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>Clock Shop · ТРПО</p>
+        <p>© Clock Shop</p>
         <a href="#top">Наверх <svg class="icon" aria-hidden="true" width="24" height="24" focusable="false"><use href="assets/iconsax.svg#arrow-up"></use></svg></a>
       </div>
     </div>
