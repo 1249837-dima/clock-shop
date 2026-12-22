@@ -117,13 +117,16 @@ try {
     if (watch.tryOn !== undefined) {
       const options = getTryOn(watch);
       if (!options) {
-        errors.push(`${item}: проверьте модель 3D, комплект по умолчанию и два разных предпросмотра.`);
+        errors.push(`${item}: проверьте модель, ремешок по умолчанию и разные миниатюры.`);
         continue;
       }
-      for (const { preview } of options.straps) {
+      for (const preview of new Set(options.straps.flatMap(s => s.head ? [s.head, s.preview] : [s.preview]))) {
         const image = await readFile(new URL(`../${preview}`, import.meta.url)).catch(() => null);
-        if (image?.toString("ascii", 8, 12) !== "WEBP") {
-          errors.push(`${item}: предпросмотр ${preview} отсутствует или не является WebP.`);
+        const type = image?.toString("ascii", 8, 12) === "WEBP" ? "webp" :
+          image?.toString("hex", 0, 3) === "ffd8ff" ? "jpg" :
+          image?.toString("hex", 0, 8) === "89504e470d0a1a0a" ? "png" : null;
+        if (!type || !preview.endsWith("." + type)) {
+          errors.push(`${item}: предпросмотр ${preview} отсутствует или имеет неверный формат.`);
         }
       }
       tryOnModels++;
@@ -136,7 +139,7 @@ try {
   } else {
     console.log(`Каталог прошёл проверку. Моделей: ${watches.length}.`);
     console.log(`Со встроенными фотографиями: ${photographedModels} из ${watches.length}.`);
-    console.log(`С выбором ремешка для примерки: ${tryOnModels} из ${watches.length}.`);
+    console.log(`С выбором ремешка: ${tryOnModels} из ${watches.length}.`);
   }
 } catch (error) {
   console.error(`Ошибка чтения каталога: ${error.message}`);
