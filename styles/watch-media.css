@@ -27,7 +27,16 @@
 .watch-photo-placeholder:focus-visible { outline-offset: -5px; }
 .watch-photo-frame { border: 0; padding: 0; }
 .watch-photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.watch-card-media .watch-photo-frame img { object-position: center 68%; }
+.watch-card-media .watch-photo-frame {
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: var(--surface);
+}
+.watch-card-media .watch-photo-frame img { object-position: center; object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .watch-card-media img { transition: transform .65s ease; }
+  .watch-open:hover img { transform: scale(1.025); }
+}
 .watch-card-media .watch-photo-credit {
   position: absolute;
   inset: auto auto 0 0;

@@ -149,3 +149,5 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 @media (max-width: 340px) {
   .footer-main { grid-template-columns: 1fr; }
 }
+
+@media (min-width:961px) and (max-width:1180px) { .site-nav {gap:14px} .header-cart-label {display:none} .header-inner {gap:8px} .site-nav a {font-size:13px} }
