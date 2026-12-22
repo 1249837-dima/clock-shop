@@ -1,7 +1,8 @@
+import { setWatchImage } from "./watch-media.mjs";
 import { MAX_QUANTITY, getCartItems, getTotal } from "./cart-state.mjs";
 import { productUrl } from "./product-route.mjs";
 import { fetchWatches, formatByn } from "./shop-data.mjs";
-import { accountUrl, api, notifyShop, watchShop } from "./account-client.mjs";
+import { accountUrl, api, notifyShop, watchShop, SHOP_UPDATE } from "./account-client.mjs";
 
 const status = document.querySelector("#cart-status");
 const empty = document.querySelector("#cart-empty");
@@ -56,7 +57,7 @@ function renderItem({ watch, strap, quantity, subtotal }) {
     link.setAttribute("aria-label",lineName);
     const thumbnail=item.querySelector(".cart-item-thumb");
     const variant=item.querySelector(".item-strap");
-    thumbnail.src=strap.preview;
+    setWatchImage(thumbnail, strap);
     thumbnail.hidden=false;
     variant.textContent=strap.label;
     variant.hidden=false;
@@ -71,21 +72,35 @@ function renderItem({ watch, strap, quantity, subtotal }) {
   remove.setAttribute("aria-label",`Удалить ${lineName}`);
   item.querySelector(".cart-subtotal").textContent=formatByn(subtotal);
 
-  async function change(quantity, deleted) {
-    input.disabled=remove.disabled=true;
+  async function change(quantity, deleted, focusStep) {
+    const controls = input.closest(".cart-quantity-label");
+    controls.inert = true;
+    remove.disabled = true;
     try {
       const {entries}=await api("cart",{action:"set",id:watch.id,strapId:strap?.id,quantity});
       ++reading;
       showCart(entries,deleted ? `Удалено из корзины. ${lineName}.` : "Количество обновлено.");
       notifyShop();
-      if(deleted) (list.querySelector(".cart-item-name") ?? empty.querySelector("a")).focus();
+      if (deleted) (list.querySelector(".cart-item-name") ?? empty.querySelector("a")).focus();
+      if (focusStep) {
+        const updated = [...list.querySelectorAll(".cart-quantity")].find((field) => field.getAttribute("aria-label") === input.getAttribute("aria-label"));
+        const step = updated?.parentElement.querySelector('[data-step="' + focusStep + '"]');
+        if (step) (step.disabled ? updated : step).focus({ preventScroll: true });
+      }
     } catch (error) {
       input.value=input.defaultValue;
       if(error.status===401) showGuest();
       else status.textContent=error.message;
     } finally {
-      input.disabled=remove.disabled=false;
+      controls.inert = false;
+      remove.disabled = false;
     }
+  }
+  for (const step of item.querySelectorAll("[data-step]")) {
+    const delta = Number(step.dataset.step);
+    step.disabled = quantity + delta < 1 || quantity + delta > MAX_QUANTITY;
+    step.setAttribute("aria-label", (delta > 0 ? "Увеличить" : "Уменьшить") + " количество " + lineName);
+    step.addEventListener("click", () => change(quantity + delta, false, delta));
   }
   input.addEventListener("change",()=>{
     if(!input.validity.valid) {
@@ -102,7 +117,9 @@ function renderItem({ watch, strap, quantity, subtotal }) {
 try {
   watches=await fetchWatches();
   await refresh();
-  watchShop(refresh);
+  watchShop((event) => {
+    if (event?.type !== SHOP_UPDATE) refresh();
+  });
 } catch {
   status.textContent="Не удалось открыть корзину.";
 }

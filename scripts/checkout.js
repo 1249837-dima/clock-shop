@@ -1,3 +1,4 @@
+import { setWatchImage } from "./watch-media.mjs";
 import { getCartItems, getTotal } from "./cart-state.mjs";
 import { validateCheckout } from "./checkout-validation.mjs";
 import { fetchWatches, formatByn } from "./shop-data.mjs";
@@ -26,16 +27,26 @@ function showSummary(items) {
     const price=document.createElement("span");
     row.className="order-item";
     description.className="order-item-description";
-    description.textContent=`${watch.brand} ${watch.name} × ${quantity}`;
+    description.textContent=`${watch.brand} ${watch.name}`;
     if(strap) {
       const variant=document.createElement("span");
       variant.className="item-strap";
       variant.textContent=strap.label;
       description.append(variant);
     }
+    const preview=strap?.preview ?? watch.photos?.[0]?.src;
+    if (preview) {
+      const thumbnail=new Image(48,58);
+      thumbnail.alt="";
+      setWatchImage(thumbnail, strap ?? watch.photos[0]);
+      row.append(thumbnail);
+    }
+    const units=document.createElement("span");
+    units.className="order-units";
+    units.textContent=quantity+" шт.";
     price.className="order-item-price";
     price.textContent=formatByn(subtotal);
-    row.append(description,price);
+    row.append(description,units,price);
     return row;
   }));
   total.textContent=formatByn(getTotal(items));

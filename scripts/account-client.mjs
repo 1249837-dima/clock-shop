@@ -22,7 +22,7 @@ export function accountUrl(next = location.pathname + location.search + location
 
 export function returnPath(search) {
   const next = new URLSearchParams(search).get("next");
-  if (next && /^\/(?:index|catalog|product|cart|checkout|movement|about)\.html(?:[?#][^\\]*)?$/.test(next)) return next;
+  if (next && /^\/(?:index|catalog|product|cart|checkout|wardrobe|movement|about)\.html(?:[?#][^\\]*)?$/.test(next)) return next;
   return "/catalog.html";
 }
 
