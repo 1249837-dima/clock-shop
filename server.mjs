@@ -124,7 +124,7 @@ async function writeCart(request,response) {
   const watch = watches.find(({id})=>id===input?.id);
   if (!watch || !["add","set"].includes(input?.action)) return error(response,400,"Проверьте позицию корзины.");
   const options = getTryOn(watch);
-  const strapId = input.strapId;
+  const strapId = input.strapId === undefined ? options?.defaultStrap : input.strapId;
   if (options ? !options.straps.some(({id})=>id===strapId) : strapId !== undefined) {
     return error(response,400,"Такой ремешок недоступен.");
   }
