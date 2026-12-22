@@ -21,14 +21,14 @@
     ],
     "photos": [
       {
-        "src": "assets/rolex-datejust-36.jpg",
-        "width": 1588,
-        "height": 1676,
-        "alt": "Rolex Datejust 36 на запястье, стальной браслет и синий циферблат",
-        "author": "Remi Mathis",
-        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_36_126200-0006.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        "src": "assets/watches/rolex-datejust-36-front.jpg",
+        "width": 1263,
+        "height": 2160,
+        "alt": "Rolex Datejust 36 · 126200",
+        "source": "https://www.bobswatches.com/used-rolex-datejust-36-oyster-band-ref-126200-blue-dial.html",
+        "author": "bobswatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.bobswatches.com/used-rolex-datejust-36-oyster-band-ref-126200-blue-dial.html"
       }
     ]
   },
@@ -58,17 +58,51 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/omega-speedmaster-moonwatch-collection.webp",
-        "width": 762,
-        "height": 1000,
-        "scope": "collection",
-        "alt": "Omega Speedmaster Professional, часы из той же серии",
-        "author": "Torsten Bolten",
-        "source": "https://commons.wikimedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front_(cropped).jpg",
-        "license": "Public domain",
-        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        "src": "assets/watches/omega-speedmaster-moonwatch-front.png",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Omega Speedmaster Moonwatch · 310.30.42.50.01.002",
+        "source": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002",
+        "author": "omegawatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002"
       }
-    ]
+    ],
+    "tryOn": {
+      "model": "strap-options",
+      "defaultStrap": "standard",
+      "straps": [
+        {
+          "id": "standard",
+          "label": "Стальной браслет",
+          "preview": "assets/watches/omega-speedmaster-moonwatch-front.png"
+        },
+        {
+          "id": "navy-nato",
+          "label": "Синий NATO",
+          "sku": "031CWZ011614",
+          "head": "assets/watches/omega-speedmaster-moonwatch-head.png",
+          "preview": "assets/watches/nato-031cwz011614.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002"
+        },
+        {
+          "id": "black-nato",
+          "label": "Чёрный NATO",
+          "sku": "031ZSZ002083",
+          "head": "assets/watches/omega-speedmaster-moonwatch-head.png",
+          "preview": "assets/watches/nato-031zsz002083.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002"
+        },
+        {
+          "id": "brown-textile",
+          "label": "Коричневый NATO",
+          "sku": "031CWZ007566",
+          "head": "assets/watches/omega-speedmaster-moonwatch-head.png",
+          "preview": "assets/watches/nato-031cwz007566.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002"
+        }
+      ]
+    }
   },
   {
     "id": "cartier-santos-medium",
@@ -88,22 +122,6 @@
       "source": "https://watch.the1916company.com/videos/cartier-santos-de-cartier-medium-wssa0029",
       "author": "The 1916 Company"
     },
-    "tryOn": {
-      "model": "santos-medium",
-      "defaultStrap": "steel",
-      "straps": [
-        {
-          "id": "steel",
-          "label": "Стальной браслет",
-          "preview": "assets/santos-steel.webp"
-        },
-        {
-          "id": "leather",
-          "label": "Кожаный ремешок",
-          "preview": "assets/santos-leather.webp"
-        }
-      ]
-    },
     "source": "https://www.cartier.com/en-us/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029.html",
     "photoSources": [
       {
@@ -121,17 +139,33 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/cartier-santos-medium-collection.webp",
-        "width": 733,
-        "height": 1000,
-        "scope": "collection",
-        "alt": "Cartier Santos de Cartier · часы из той же серии",
-        "author": "Pittigrilli",
-        "source": "https://commons.wikimedia.org/wiki/File:Cartier_Santos_wristwatch.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/cartier-santos-medium-bracelet.jpg",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Cartier Santos de Cartier · WSSA0029",
+        "source": "https://www.goldsmiths.co.uk/Cartier-Santos-De-Cartier-Watch-Medium-Model..-Automatic-Movement..-Steel..-Interchangeable-Metal-And-Leather-Bracelets-WSSA0029/p/17310952",
+        "author": "goldsmiths.co.uk",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.goldsmiths.co.uk/Cartier-Santos-De-Cartier-Watch-Medium-Model..-Automatic-Movement..-Steel..-Interchangeable-Metal-And-Leather-Bracelets-WSSA0029/p/17310952"
       }
-    ]
+    ],
+    "tryOn": {
+      "model": "santos-medium",
+      "defaultStrap": "steel",
+      "straps": [
+        {
+          "id": "steel",
+          "label": "Стальной браслет",
+          "preview": "assets/watches/cartier-santos-medium-bracelet.jpg"
+        },
+        {
+          "id": "leather",
+          "label": "Кожаный ремешок",
+          "preview": "assets/watches/cartier-santos-medium-leather.jpg",
+          "source": "https://www.goldsmiths.co.uk/Cartier-Santos-De-Cartier-Watch-Medium-Model..-Automatic-Movement..-Steel..-Interchangeable-Metal-And-Leather-Bracelets-WSSA0029/p/17310952"
+        }
+      ]
+    }
   },
   {
     "id": "longines-spirit-zulu-time-39",
@@ -155,15 +189,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/longines-spirit-zulu-time-39-collection.webp",
-        "width": 904,
-        "height": 1000,
-        "scope": "collection",
-        "alt": "Longines Spirit Zulu Time · часы из той же серии",
-        "author": "Clyde94",
-        "source": "https://commons.wikimedia.org/wiki/File:Longines_Spirit_Zulu_Time.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/longines-spirit-zulu-time-39-front.png",
+        "width": 2000,
+        "height": 2000,
+        "alt": "Longines Spirit Zulu Time · L3.802.4.63.6",
+        "source": "https://www.longines.com/p/watch-longines-spirit-zulu-time-l3-802-4-63-6",
+        "author": "longines.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.longines.com/p/watch-longines-spirit-zulu-time-l3-802-4-63-6"
       }
     ]
   },
@@ -189,15 +222,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/breitling-navitimer-b01-43-collection.webp",
-        "width": 960,
-        "height": 960,
-        "scope": "collection",
-        "alt": "Breitling Navitimer B01 Chronograph 43 · часы из той же серии",
-        "author": "Torsten Bolten",
-        "source": "https://commons.wikimedia.org/wiki/File:Breitling_Navitimer_chronograph_watch.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        "src": "assets/watches/breitling-navitimer-b01-43-front.webp",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Breitling Navitimer B01 Chronograph 43 · AB0138211B1A1",
+        "source": "https://www.breitling.com/us-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1A1/",
+        "author": "breitling.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.breitling.com/us-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1A1/"
       }
     ]
   },
@@ -223,15 +255,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/audemars-piguet-royal-oak-41-collection.webp",
-        "width": 960,
-        "height": 651,
-        "scope": "collection",
-        "alt": "Audemars Piguet Royal Oak Selfwinding · часы из той же серии",
-        "author": "Magnus26",
-        "source": "https://commons.wikimedia.org/wiki/File:Audemars_2385_Royal_Oak_resized.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        "src": "assets/watches/audemars-piguet-royal-oak-41-front.png",
+        "width": 1100,
+        "height": 1467,
+        "alt": "Audemars Piguet Royal Oak Selfwinding · 15510ST.OO.1320ST.06",
+        "source": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.06",
+        "author": "audemarspiguet.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.06"
       }
     ]
   },
@@ -257,15 +288,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/patek-philippe-calatrava-6119g-collection.webp",
-        "width": 716,
-        "height": 1000,
-        "scope": "collection",
-        "alt": "Patek Philippe Calatrava · часы из той же серии",
-        "author": "Clyde94",
-        "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_Calatrava,_dress_watch_per_eccellenza.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/patek-philippe-calatrava-6119g-front.jpg",
+        "width": 1200,
+        "height": 1200,
+        "alt": "Patek Philippe Calatrava · 6119G-001",
+        "source": "https://www.watchesofswitzerland.com/products/patek-philippe-calatrava-6119g-001-17921012",
+        "author": "watchesofswitzerland.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.watchesofswitzerland.com/products/patek-philippe-calatrava-6119g-001-17921012"
       }
     ]
   },
@@ -291,14 +321,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/rolex-air-king-126900.webp",
-        "width": 724,
-        "height": 1000,
-        "alt": "Rolex Air-King",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Air-King_ref._126900,_risalente_al_2022.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/rolex-air-king-126900-front.jpg",
+        "width": 1412,
+        "height": 2160,
+        "alt": "Rolex Air-King · 126900",
+        "source": "https://www.bobswatches.com/pre-owned-stainless-steel-rolex-air-king-black-arabic-dial-ref-126900.html",
+        "author": "bobswatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.bobswatches.com/pre-owned-stainless-steel-rolex-air-king-black-arabic-dial-ref-126900.html"
       }
     ]
   },
@@ -324,14 +354,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/rolex-oyster-perpetual-126000.webp",
-        "width": 960,
-        "height": 640,
-        "alt": "Rolex Oyster Perpetual 36",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Quadrante_Med_Blue_del_Rolex_Oyster_Perpetual_ref._126000.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/rolex-oyster-perpetual-126000-front.jpg",
+        "width": 1263,
+        "height": 2160,
+        "alt": "Rolex Oyster Perpetual 36 · 126000",
+        "source": "https://www.bobswatches.com/used-rolex-oyster-perpetual-36-blue-ref-126000.html",
+        "author": "bobswatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.bobswatches.com/used-rolex-oyster-perpetual-36-blue-ref-126000.html"
       }
     ]
   },
@@ -357,14 +387,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/rolex-explorer-ii-1655.webp",
-        "width": 793,
-        "height": 1000,
-        "alt": "Rolex Explorer II",
-        "author": "Clyde94",
-        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Explorer_II_del_1972,_ref._1655,_ribattezzato_%22Freccione%22.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/rolex-explorer-ii-1655-front.png",
+        "width": 1024,
+        "height": 1280,
+        "alt": "Rolex Explorer II · 1655",
+        "source": "https://www.watchclub.com/rolex/explorer-ii/1655-box-and-certificate-ref-1655-year-1983",
+        "author": "watchclub.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.watchclub.com/rolex/explorer-ii/1655-box-and-certificate-ref-1655-year-1983"
       }
     ]
   },
@@ -390,14 +420,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/rolex-gmt-master-ii-16710.webp",
-        "width": 960,
-        "height": 856,
-        "alt": "Rolex GMT-Master II Coke",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT-Master_II_ref._16710_Coke.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/rolex-gmt-master-ii-16710-front.jpg",
+        "width": 1412,
+        "height": 2160,
+        "alt": "Rolex GMT-Master II Coke · 16710",
+        "source": "https://www.bobswatches.com/pre-owned-rolex-gmt-master-ii-coke-bezel-ref-16710.html",
+        "author": "bobswatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.bobswatches.com/pre-owned-rolex-gmt-master-ii-coke-bezel-ref-16710.html"
       }
     ]
   },
@@ -423,14 +453,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/rolex-cellini-moonphase-50535.webp",
-        "width": 750,
-        "height": 1000,
-        "alt": "Rolex Cellini Moonphase",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_Moonphase_ref._50535.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/rolex-cellini-moonphase-50535-front.jpg",
+        "width": 1412,
+        "height": 2160,
+        "alt": "Rolex Cellini Moonphase · 50535",
+        "source": "https://www.bobswatches.com/pre-owned-rolex-cellini-18k-everose-gold-ref-50535-moonphase-dial.html",
+        "author": "bobswatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.bobswatches.com/pre-owned-rolex-cellini-18k-everose-gold-ref-50535-moonphase-dial.html"
       }
     ]
   },
@@ -456,14 +486,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/rolex-milgauss-1019.webp",
-        "width": 750,
-        "height": 1000,
-        "alt": "Rolex Milgauss",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Rolex_Milgauss_ref._1019_risalente_a_fine_anni_Ottanta.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/rolex-milgauss-1019-front.jpg",
+        "width": 800,
+        "height": 1367,
+        "alt": "Rolex Milgauss · 1019",
+        "source": "https://www.bobswatches.com/vintage-rolex-1019-milgauss.html",
+        "author": "bobswatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.bobswatches.com/vintage-rolex-1019-milgauss.html"
       }
     ]
   },
@@ -489,16 +519,59 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/omega-planet-ocean-blue.webp",
-        "width": 668,
-        "height": 1000,
-        "alt": "Omega Seamaster Planet Ocean 600M",
-        "author": "Bjc157",
-        "source": "https://commons.wikimedia.org/wiki/File:Omega_Planet_Ocean_ref._215.30.44.21.03.001.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/omega-planet-ocean-blue-front.png",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Omega Seamaster Planet Ocean 600M · 215.30.44.21.03.001",
+        "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442103001",
+        "author": "omegawatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442103001"
       }
-    ]
+    ],
+    "tryOn": {
+      "model": "strap-options",
+      "defaultStrap": "standard",
+      "straps": [
+        {
+          "id": "standard",
+          "label": "Стальной браслет",
+          "preview": "assets/watches/omega-planet-ocean-blue-front.png"
+        },
+        {
+          "id": "brown-nato",
+          "label": "Кожа NATO",
+          "sku": "031CUZ002061",
+          "head": "assets/watches/omega-planet-ocean-blue-head.png",
+          "preview": "assets/watches/nato-031cuz002061.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442103001"
+        },
+        {
+          "id": "navy-nato",
+          "label": "Синий NATO",
+          "sku": "031CWZ011616",
+          "head": "assets/watches/omega-planet-ocean-blue-head.png",
+          "preview": "assets/watches/nato-031cwz011616.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442103001"
+        },
+        {
+          "id": "grey-nato",
+          "label": "Полосатый NATO",
+          "sku": "031ZSZ002053",
+          "head": "assets/watches/omega-planet-ocean-blue-head.png",
+          "preview": "assets/watches/nato-031zsz002053.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442103001"
+        },
+        {
+          "id": "black-nato",
+          "label": "Чёрный NATO",
+          "sku": "031ZSZ002065",
+          "head": "assets/watches/omega-planet-ocean-blue-head.png",
+          "preview": "assets/watches/nato-031zsz002065.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442103001"
+        }
+      ]
+    }
   },
   {
     "id": "omega-planet-ocean-black",
@@ -522,16 +595,59 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/omega-planet-ocean-black.webp",
-        "width": 750,
-        "height": 1000,
-        "alt": "Omega Seamaster Planet Ocean 600M",
-        "author": "KaiKnight2",
-        "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_Planet_Ocean_(Referenz_215.30.44.21.01.001).jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/omega-planet-ocean-black-front.png",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Omega Seamaster Planet Ocean 600M · 215.30.44.21.01.001",
+        "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442101001",
+        "author": "omegawatches.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442101001"
       }
-    ]
+    ],
+    "tryOn": {
+      "model": "strap-options",
+      "defaultStrap": "standard",
+      "straps": [
+        {
+          "id": "standard",
+          "label": "Стальной браслет",
+          "preview": "assets/watches/omega-planet-ocean-black-front.png"
+        },
+        {
+          "id": "brown-nato",
+          "label": "Кожа NATO",
+          "sku": "031CUZ002061",
+          "head": "assets/watches/omega-planet-ocean-black-head.png",
+          "preview": "assets/watches/nato-031cuz002061.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442101001"
+        },
+        {
+          "id": "navy-nato",
+          "label": "Синий NATO",
+          "sku": "031CWZ011616",
+          "head": "assets/watches/omega-planet-ocean-black-head.png",
+          "preview": "assets/watches/nato-031cwz011616.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442101001"
+        },
+        {
+          "id": "grey-nato",
+          "label": "Полосатый NATO",
+          "sku": "031ZSZ002053",
+          "head": "assets/watches/omega-planet-ocean-black-head.png",
+          "preview": "assets/watches/nato-031zsz002053.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442101001"
+        },
+        {
+          "id": "black-nato",
+          "label": "Чёрный NATO",
+          "sku": "031ZSZ002065",
+          "head": "assets/watches/omega-planet-ocean-black-head.png",
+          "preview": "assets/watches/nato-031zsz002065.png",
+          "source": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442101001"
+        }
+      ]
+    }
   },
   {
     "id": "omega-ploprof-166077",
@@ -544,7 +660,7 @@
     "size": "55 мм",
     "winding": "Автоматический завод",
     "caseMaterial": "Нержавеющая сталь",
-    "strap": "Ремешок для дайвинга",
+    "strap": "Стальной сетчатый браслет",
     "illustration": "diver",
     "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_600_PloProf_ref._166.077_di_inizio_anni_Settanta.jpg",
     "photoSources": [
@@ -555,14 +671,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/omega-ploprof-166077.webp",
-        "width": 750,
-        "height": 1000,
-        "alt": "Omega Seamaster 600 Ploprof",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_600_PloProf_ref._166.077_di_inizio_anni_Settanta.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/omega-ploprof-166077-front.jpg",
+        "width": 1024,
+        "height": 1280,
+        "alt": "Omega Seamaster 600 Ploprof · 166.077",
+        "source": "https://www.watchclub.com/omega/seamaster-professional-600/ploprofinverse-ref-166077-year-1971",
+        "author": "watchclub.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.watchclub.com/omega/seamaster-professional-600/ploprofinverse-ref-166077-year-1971"
       }
     ]
   },
@@ -577,7 +693,7 @@
     "size": "42 мм",
     "winding": "Ручной завод",
     "caseMaterial": "Нержавеющая сталь",
-    "strap": "Винтажное крепление",
+    "strap": "Стальной браслет",
     "illustration": "chronograph",
     "source": "https://commons.wikimedia.org/wiki/File:Vintage_Omega_Speedmaster_145.012-67.jpg",
     "photoSources": [
@@ -588,14 +704,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/omega-speedmaster-145012.webp",
-        "width": 960,
-        "height": 640,
-        "alt": "Omega Speedmaster Professional Vintage",
-        "author": "Shane Lin",
-        "source": "https://commons.wikimedia.org/wiki/File:Vintage_Omega_Speedmaster_145.012-67.jpg",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        "src": "assets/watches/omega-speedmaster-145012-front.jpg",
+        "width": 2362,
+        "height": 2362,
+        "alt": "Omega Speedmaster Professional Vintage · 145.012-67",
+        "source": "https://www.swisswatchexpo.com/watches/omega-speedmaster-vintage-321-don-dial-steel-mens-watch-145012-58502/",
+        "author": "swisswatchexpo.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.swisswatchexpo.com/watches/omega-speedmaster-vintage-321-don-dial-steel-mens-watch-145012-58502/"
       }
     ]
   },
@@ -621,14 +737,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/cartier-pasha-2324.webp",
-        "width": 824,
-        "height": 1000,
-        "alt": "Cartier Pasha C",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Cartier_Pasha_C_ref._2324_risalente_agli_anni_Duemila.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/cartier-pasha-2324-front.jpg",
+        "width": 2389,
+        "height": 2388,
+        "alt": "Cartier Pasha C · 2324",
+        "source": "https://www.swisswatchexpo.com/watches/cartier-pasha-c-white-dial-automatic-steel-mens-watch-w31074m7-51008/",
+        "author": "swisswatchexpo.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.swisswatchexpo.com/watches/cartier-pasha-c-white-dial-automatic-steel-mens-watch-w31074m7-51008/"
       }
     ]
   },
@@ -642,7 +758,7 @@
     "sizeLabel": "Корпус",
     "size": "29 мм",
     "winding": "Кварцевый",
-    "caseMaterial": "Сталь и золото",
+    "caseMaterial": "Нержавеющая сталь",
     "strap": "Металлический браслет",
     "illustration": "square",
     "source": "https://commons.wikimedia.org/wiki/File:Cartier_Santos_Galb%C3%A9e_ref._1564.jpg",
@@ -654,14 +770,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/cartier-santos-galbee-1564.webp",
-        "width": 841,
-        "height": 1000,
-        "alt": "Cartier Santos Galbée",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Cartier_Santos_Galb%C3%A9e_ref._1564.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/cartier-santos-galbee-1564-front.jpg",
+        "width": 2627,
+        "height": 2627,
+        "alt": "Cartier Santos Galbée · 1564",
+        "source": "https://www.swisswatchexpo.com/watches/cartier-santos-galbee-29mm-stainless-steel-mens-watch-w20060d6-box-papers-35730/",
+        "author": "swisswatchexpo.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.swisswatchexpo.com/watches/cartier-santos-galbee-29mm-stainless-steel-mens-watch-w20060d6-box-papers-35730/"
       }
     ]
   },
@@ -687,14 +803,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/longines-pulsometer-l2801.webp",
-        "width": 630,
-        "height": 1000,
-        "alt": "Longines Pulsometer Chronograph",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Longines_Column_Wheel_Single_Push_Piece_Pulsometer_Chronograph_ref._L2.801.4.23.2.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/longines-pulsometer-l2801-front.jpg",
+        "width": 548,
+        "height": 926,
+        "alt": "Longines Pulsometer Chronograph · L2.801.4.23.2",
+        "source": "https://www.nywatchstore.com/longines-watch-l28014232.html",
+        "author": "nywatchstore.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.nywatchstore.com/longines-watch-l28014232.html"
       }
     ]
   },
@@ -720,14 +836,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/longines-legend-diver-bronze.webp",
-        "width": 700,
-        "height": 1000,
-        "alt": "Longines Legend Diver Bronze",
-        "author": "Minzoblate",
-        "source": "https://commons.wikimedia.org/wiki/File:Wikipedia-DE-Longines-Legend-Diver-Bronze-1024.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/longines-legend-diver-bronze-front.jpg",
+        "width": 978,
+        "height": 990,
+        "alt": "Longines Legend Diver Bronze · L3.774.1.50.2",
+        "source": "https://www.kavar.com/products/longines-legend-diver-bronze-watch-l3-774-1-50-2",
+        "author": "kavar.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.kavar.com/products/longines-legend-diver-bronze-watch-l3-774-1-50-2"
       }
     ]
   },
@@ -753,14 +869,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/patek-world-time-5131r.webp",
-        "width": 667,
-        "height": 1000,
-        "alt": "Patek Philippe World Time",
-        "author": "Scu16M",
-        "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_5131R-001_World_Time_in_Rose_Gold.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        "src": "assets/watches/patek-world-time-5131r-front.jpg",
+        "width": 2771,
+        "height": 2771,
+        "alt": "Patek Philippe World Time · 5131R-001",
+        "source": "https://www.swisswatchexpo.com/watches/patek-philippe-world-time-complications-rose-gold-earth-dial-mens-watch-5131-53302/",
+        "author": "swisswatchexpo.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.swisswatchexpo.com/watches/patek-philippe-world-time-complications-rose-gold-earth-dial-mens-watch-5131-53302/"
       }
     ]
   },
@@ -786,14 +902,14 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/patek-calatrava-officier-3960.webp",
-        "width": 750,
-        "height": 1000,
-        "alt": "Patek Philippe Calatrava Officier",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_Officier_ref._3960_di_fine_anni_Ottanta.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/patek-calatrava-officier-3960-front.jpg",
+        "width": 2100,
+        "height": 2100,
+        "alt": "Patek Philippe Calatrava Officier · 3960",
+        "source": "https://www.swisswatchexpo.com/watches/patek-philippe-calatrava-officier-yellow-gold-white-dial-mens-watch-3960-37482/",
+        "author": "swisswatchexpo.com",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.swisswatchexpo.com/watches/patek-philippe-calatrava-officier-yellow-gold-white-dial-mens-watch-3960-37482/"
       }
     ]
   },
@@ -808,7 +924,7 @@
     "size": "39 мм",
     "winding": "Автоматический завод",
     "caseMaterial": "Жёлтое золото",
-    "strap": "Ремешок",
+    "strap": "Текстильный и кожаный ремешки",
     "illustration": "diver",
     "source": "https://commons.wikimedia.org/wiki/File:Tudor_Black_Bay_58_ref._M79018V,_primo_modello_di_casa_Tudor_interamente_in_oro.jpg",
     "photoSources": [
@@ -819,16 +935,33 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/tudor-black-bay-58-gold.webp",
-        "width": 583,
-        "height": 1000,
-        "alt": "Tudor Black Bay 58 18K",
-        "author": "EMore98",
-        "source": "https://commons.wikimedia.org/wiki/File:Tudor_Black_Bay_58_ref._M79018V,_primo_modello_di_casa_Tudor_interamente_in_oro.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/tudor-black-bay-58-gold-bracelet.png",
+        "width": 683,
+        "height": 1024,
+        "alt": "Tudor Black Bay 58 18K · M79018V",
+        "source": "https://blowers-jewellers.co.uk/product/tudor-black-bay-m79018v-0001-30-88-0750/",
+        "author": "blowers-jewellers.co.uk",
+        "license": "Права у владельца",
+        "licenseUrl": "https://blowers-jewellers.co.uk/product/tudor-black-bay-m79018v-0001-30-88-0750/"
       }
-    ]
+    ],
+    "tryOn": {
+      "model": "strap-options",
+      "defaultStrap": "standard",
+      "straps": [
+        {
+          "id": "standard",
+          "label": "Зелёный текстиль",
+          "preview": "assets/watches/tudor-black-bay-58-gold-bracelet.png"
+        },
+        {
+          "id": "leather",
+          "label": "Коричневая кожа",
+          "preview": "assets/watches/tudor-black-bay-58-gold-leather.jpg",
+          "source": "https://www.watchclub.com/tudor/black-bay/brandnew-ref-79018v-year-2021"
+        }
+      ]
+    }
   },
   {
     "id": "tissot-pr516-gl",
@@ -852,14 +985,16 @@
     ],
     "photos": [
       {
-        "src": "assets/watches/tissot-pr516-gl.webp",
-        "width": 928,
-        "height": 1000,
-        "alt": "Tissot PR 516 GL Automatic",
-        "author": "Norbert Pietsch Enpi48",
-        "source": "https://commons.wikimedia.org/wiki/File:Tissot_Armbanduhr_Automatic_PR_516_GL_(1972).jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "assets/watches/tissot-pr516-gl-front.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "Tissot PR 516 GL Automatic · экземпляр серии 1973 года",
+        "source": "https://www.pamono.de/swiss-pr-516-gl-automatic-watch-from-tissot-1973",
+        "author": "Pamono",
+        "license": "Права у владельца",
+        "licenseUrl": "https://www.pamono.de/swiss-pr-516-gl-automatic-watch-from-tissot-1973",
+        "scope": "collection",
+        "seriesYear": 1973
       }
     ]
   }
